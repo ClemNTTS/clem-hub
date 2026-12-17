@@ -1,0 +1,120 @@
+.palette {
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: min(32rem, 80vh);
+  margin: 12vh auto auto;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.palette::backdrop {
+  background: rgb(4 16 20 / 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.palette[open] .palette__box {
+  animation: palette-in 220ms var(--ease-out);
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.6rem;
+    scale: 0.98;
+  }
+}
+
+.palette__box {
+  display: flex;
+  flex-direction: column;
+  max-height: min(32rem, 80vh);
+  background: var(--petrol-800);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+
+.palette__input {
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  font-size: 1.05rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+}
+
+.palette__input::placeholder {
+  color: var(--text-mute);
+}
+
+.palette__list {
+  flex: 1;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.palette__group {
+  padding: 0.7rem 0.85rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.palette__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.palette__item[aria-selected='true'] {
+  background: rgb(130 229 203 / 0.12);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.palette__hint {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.palette__empty {
+  padding: 1.5rem 0.85rem;
+  color: var(--text-mute);
+}
+
+.palette__foot {
+  display: flex;
+  gap: 1.25rem;
+  min-height: 2.6rem;
+  align-items: center;
+  padding: 0 1rem;
+  font-size: 0.78rem;
+  color: var(--text-mute);
+  border-top: 1px solid var(--line);
+}
+
+.palette__toast {
+  color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .palette__foot span:not(.palette__toast) {
+    display: none;
+  }
+}

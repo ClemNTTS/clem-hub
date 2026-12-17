@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "featured": true,
+  "priority": 5,
+  "category": "ai",
+  "status": "prototype",
+  "kind": "experiment",
+  "title": "Sample from metadata",
+  "summary": { "fr": "Résumé issu des métadonnées.", "en": "Summary from metadata." },
+  "stack": ["Rust", "React"],
+  "demoUrl": "https://demo.example.com",
+  "cover": ".portfolio/cover.png",
+  "gallery": [".portfolio/shots/one.png", ".portfolio/shots/missing.png"],
+  "accentColor": "#112233",
+  "caseStudy": { "fr": ".portfolio/case.fr.md" }
+}

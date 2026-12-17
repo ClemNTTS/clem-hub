@@ -1,0 +1,341 @@
+---
+import { getActiveStatus, site, type Lang } from '@/config/site';
+import { href, t, withBase } from '@/i18n';
+import { publicFileExists } from '@/lib/assets';
+import { staticPaths } from '@/lib/curves/shapes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const status = getActiveStatus();
+const hasCv = publicFileExists(site.cv[lang]);
+// Repli statique : les mêmes courbes, calculées au build, pour les navigateurs sans JavaScript.
+const fallback = staticPaths('ribbon', { width: 1440, height: 900, lines: 14, segments: 44 });
+const [first, ...rest] = site.name.split(' ');
+---
+
+<section class="hero" data-curve="ribbon">
+  <svg class="hero__fallback" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {fallback.map((d) => <path d={d} />)}
+  </svg>
+
+  <div class="wrap hero__in">
+    {
+      status && (
+        <a class="hero__status" href="#contact" data-enter style="--i:0">
+          <span class="dot" data-tone={status.tone} />
+          <span class="hero__status-long">{status.label[lang]}</span>
+          <span class="hero__status-short">{status.short[lang]}</span>
+        </a>
+      )
+    }
+    <h1 class="display hero__name">
+      <span class="line"><span data-enter="rise" style="--i:1">{first}</span></span>
+      <span class="line"><span data-enter="rise" style="--i:2">{rest.join(' ')}</span></span>
+    </h1>
+    <p class="hero__role" data-enter style="--i:4">
+      {site.role[lang]}
+      <span class="hero__sep" aria-hidden="true"></span>
+      <em>{site.focus[lang]}</em>
+    </p>
+    <p class="lede" data-enter style="--i:5">{ui.hero.intro}</p>
+    <div class="hero__cta" data-enter style="--i:6">
+      <a class="btn btn--primary" href="#work" data-magnetic>
+        {ui.hero.ctaProjects}
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+      {
+        hasCv && (
+          <a class="btn" href={withBase(site.cv[lang])} download>
+            {ui.hero.ctaCv}
+          </a>
+        )
+      }
+      <ul class="hero__links" role="list">
+        <li><a class="link" href={site.links.github} rel="me noopener">GitHub</a></li>
+        <li><a class="link" href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>
+        <li><a class="link" href={`mailto:${site.email}`}>E-mail</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap hero__foot" data-enter style="--i:8">
+    <p class="mono hero__place">
+      <span>{site.location[lang]}</span>
+      <span aria-hidden="true">49.44° N · 1.10° E</span>
+    </p>
+    <a class="hero__proof" href={`${href(lang, '/')}#experience`}>
+      <span class="mono">{ui.hero.proofLabel}</span>
+      <span class="hero__proof-text">{ui.hero.proof} <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-top: 5.5rem;
+    overflow: hidden;
+  }
+
+  .hero__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  :global([data-curves='on']) .hero__fallback {
+    display: none;
+  }
+
+  .hero__in {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 1;
+    gap: clamp(0.9rem, 2.2vh, 1.5rem);
+    padding-block: 1.5rem;
+  }
+
+  .hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    text-decoration: none;
+    background: rgb(8 28 35 / 0.55);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition:
+      border-color var(--dur-1),
+      color var(--dur-1);
+  }
+
+  .hero__status:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .hero__status-short {
+    display: none;
+  }
+
+  .dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-mute);
+  }
+
+  .dot[data-tone='open'] {
+    background: var(--accent);
+  }
+
+  .dot[data-tone='open']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ping 2.6s var(--ease-out) infinite;
+  }
+
+  .dot[data-tone='busy'] {
+    background: var(--amber);
+  }
+
+  @keyframes ping {
+    0% {
+      scale: 1;
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      scale: 3.2;
+      opacity: 0;
+    }
+  }
+
+  .hero__name {
+    font-size: var(--step-4);
+    margin-top: 0.2rem;
+  }
+
+  .hero__name .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .hero__name .line > span {
+    display: inline-block;
+  }
+
+  .hero__role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.9rem;
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__role em {
+    font-family: var(--font-display);
+    font-size: 1.22em;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .hero__sep {
+    width: 2.2rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .hero .lede {
+    max-width: 34ch;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1rem;
+    margin-top: 0.6rem;
+  }
+
+  .hero__links {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .hero__foot {
+    position: relative;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.25rem 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__place {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    color: var(--text-mute);
+  }
+
+  .hero__proof {
+    display: grid;
+    gap: 0.15rem;
+    text-align: right;
+    text-decoration: none;
+  }
+
+  .hero__proof .mono {
+    color: var(--text-mute);
+  }
+
+  .hero__proof-text {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.15;
+    transition: color var(--dur-1);
+  }
+
+  .hero__proof .arrow {
+    display: inline-block;
+    color: var(--accent);
+    transition: translate var(--dur-2) var(--ease-out);
+  }
+
+  .hero__proof:hover .hero__proof-text {
+    color: var(--accent);
+  }
+
+  .hero__proof:hover .arrow {
+    translate: 0.3em 0;
+  }
+
+  /* Entrée en scène : courte, en CSS pur, sans bloquer la lecture ni la navigation. */
+  [data-enter] {
+    animation: enter-fade 800ms var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i, 0) * 70ms);
+  }
+
+  [data-enter='rise'] {
+    animation-name: enter-rise;
+    animation-duration: 1000ms;
+  }
+
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+      translate: 0 0.8rem;
+    }
+  }
+
+  @keyframes enter-rise {
+    from {
+      translate: 0 105%;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero__status-long {
+      display: none;
+    }
+
+    .hero__status-short {
+      display: inline;
+    }
+
+    .hero__links {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .hero__foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .hero__proof {
+      text-align: left;
+    }
+
+    .hero__place span:last-child {
+      display: none;
+    }
+  }
+
+  @media (max-height: 620px) {
+    .hero__foot {
+      padding-block: 0.8rem 1rem;
+    }
+  }
+</style>

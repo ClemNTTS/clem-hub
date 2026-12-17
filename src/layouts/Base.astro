@@ -1,0 +1,146 @@
+---
+import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { site, type Lang } from '@/config/site';
+import { LANGS, alternateHref, href, stripLocale, t, withBase } from '@/i18n';
+import type { Mode } from '@/lib/curves/shapes';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import CommandPalette from '@/components/ui/CommandPalette';
+import { paletteItems } from '@/lib/palette';
+import { publicFileExists } from '@/lib/assets';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Image de partage, chemin dans `public/` (1200×630). */
+  ogImage?: string;
+  ogType?: 'website' | 'profile' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Mode des courbes quand la page n'a pas de sections `data-curve`. */
+  curve?: Mode;
+  /** La page 404 n'a pas d'équivalent traduit à référencer. */
+  alternates?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  ogImage = '/og/default.png',
+  ogType = 'website',
+  jsonLd = [],
+  noindex = false,
+  alternates = true,
+} = Astro.props;
+
+const ui = t(lang);
+const { route } = stripLocale(Astro.url.pathname);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(href(lang, route));
+// On ne référence l'image de partage que si le fichier existe réellement.
+const ogFile = publicFileExists(ogImage) ? ogImage : '/og/default.png';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0c252e" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {
+      alternates &&
+        LANGS.map((l) => (
+          <link rel="alternate" hreflang={l} href={absolute(alternateHref(Astro.url.pathname, l))} />
+        ))
+    }
+    {
+      alternates && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={absolute(alternateHref(Astro.url.pathname, 'fr'))}
+        />
+      )
+    }
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:image" content={absolute(withBase(ogFile))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {site.features.viewTransitions && <ClientRouter />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.nav.skip}</a>
+    {
+      site.features.curves && (
+        <canvas class="curves" data-curve-canvas aria-hidden="true" transition:persist="curves" />
+      )
+    }
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    {
+      site.features.commandPalette && (
+        <CommandPalette
+          client:idle
+          lang={lang}
+          items={paletteItems(lang, Astro.url.pathname)}
+          email={site.email}
+        />
+      )
+    }
+    <script>
+      import '@/scripts/ui';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .curves {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+
+  [data-curves='on'] .curves {
+    opacity: 1;
+  }
+
+  /* Le canvas persiste d'une page à l'autre : il ne participe pas au fondu de la page. */
+  ::view-transition-old(curves),
+  ::view-transition-new(curves) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+</style>

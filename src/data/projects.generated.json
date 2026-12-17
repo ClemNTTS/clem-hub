@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T17:27:45.051Z",
+  "owner": "ClemNTTS",
+  "projects": [
+    {
+      "id": 1400020260,
+      "name": "MemStack",
+      "slug": "memstack",
+      "title": "MemStack",
+      "url": "https://github.com/ClemNTTS/MemStack",
+      "demoUrl": "https://memstack.fr/",
+      "description": "Short lessons and spaced repetition for developers learning to code and teams practising AI skills at work. Built with React, TypeScript and Firebase.",
+      "summary": {
+        "fr": "Une plateforme pour apprendre par leçons courtes et consolider par répétition espacée, pour les développeurs comme pour les équipes qui se forment à l'IA.",
+        "en": "A learning platform built on short lessons and spaced repetition, for developers and for teams getting to grips with AI."
+      },
+      "category": "learning",
+      "kind": "personal",
+      "status": "active",
+      "featured": true,
+      "priority": 1,
+      "topics": [],
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "share": 0.6151
+        },
+        {
+          "name": "JavaScript",
+          "share": 0.301
+        },
+        {
+          "name": "CSS",
+          "share": 0.075
+        },
+        {
+          "name": "Python",
+          "share": 0.0053
+        },
+        {
+          "name": "HTML",
+          "share": 0.0035
+        }
+      ],
+      "stack": [
+        {
+          "name": "React",
+          "kind": "core"
+        },
+        {
+          "name": "TypeScript",
+          "kind": "core"
+        },
+        {
+          "name": "Vite",
+          "kind": "core"
+        },
+        {
+          "name": "Firebase",
+          "kind": "core"
+        },
+        {
+          "name": "Stripe",
+          "kind": "core"
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "infra"
+        }
+      ],
+      "createdAt": "2026-10-01T13:14:41Z",
+      "pushedAt": "2026-11-06T14:37:08Z",
+      "stars": 0,
+      "forks": 0,
+      "license": null,
+      "archived": false,
+      "documented": true,
+      "readme": {
+        "html": "<h3>MemStack</h3>\n<p>MemStack aide à consolider des connaissances par des leçons courtes et la répétition espacée. Deux espaces partagent le même compte : <strong>Développement</strong>, pour les connaissances techniques, et <strong>Entreprise</strong>, pour apprendre à travailler avec l’IA en équipe. Leurs contenus, progressions, droits et classements sont séparés.</p>\n<p>État documentaire : <strong>17 octobre 2026</strong>. Le code et les recettes citées ci-dessous décrivent ce qui est implémenté ou vérifié ; ils ne prouvent pas une ouverture commerciale LIVE.</p>\n<h3>Le parcours</h3>\n<p>L’espace Développement organise <strong>12 thèmes → 30 parcours → 150 leçons</strong>, avec 450 cartes. Une leçon alterne bulles, exemples et questions, puis introduit ses cartes. Les révisions utilisent des lots de cinq cartes arrivées à échéance, sans avancer de carte future. Après révélation, Mémo permet de répondre <strong>Non</strong> ou <strong>Oui</strong> à la question « Avais-tu retrouvé la réponse ? ». La bibliothèque permet de relire les leçons terminées.</p>\n<p>Le compte gratuit permet une nouvelle leçon et cinq révisions dues par jour civil à Paris, tous parcours et appareils confondus. Les cartes nouvelles restent disponibles. Premium supprime ces plafonds et donne accès aux défis. L’objectif quotidien reste un conseil personnel, distinct de ces quotas contrôlés côté serveur.</p>\n<p>Les 36 défis actifs proposent chacun cinq questions à choix unique, corrigées côté serveur après enregistrement. Il faut 4/5 pour réussir. Ils exigent Premium, les leçons liées au dossier et au moins deux leçons de sa thématique. Aucune exécution de code ni disponibilité Mistral n’est nécessaire. Les versions et tentatives historiques sont conservées.</p>\n<p>Niveaux, badges et séries accompagnent la progression. Le classement mondial compare les séries sous pseudo, sur la base d’activités acceptées par le serveur. L’espace Entreprise propose deux fondations puis trois parcours de six missions : assistants métier, automatisation collective et projets numériques. Le catalogue enrichi totalise 40 missions, 120 cartes et 11 mises en situation, ressources historiques comprises, avec suivi et classement limités à l’organisation. Cette refonte locale est décrite dans <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ENTERPRISE_PRODUCT.md\" rel=\"noopener noreferrer nofollow\">le contrat produit</a> ; elle nécessite une publication coordonnée du catalogue serveur et du frontend.</p>\n<h3>Accès et état commercial</h3>\n<p>L’accueil public, <code>/discover</code>, la présentation <code>/business</code> et les pages d’information sont accessibles sans compte. Les espaces d’apprentissage exigent Internet et un compte Google ou email/mot de passe avec adresse vérifiée. Le profil permet la gestion du mot de passe, des préférences, du pseudo, l’import explicite, l’export et la suppression du compte.</p>\n<p>Les offres personnelles affichent 1,50 € TTC/mois ou 9,90 € TTC/an ; l’offre Entreprise affiche 10 € TTC par membre actif et par mois. Les intégrations Stripe et les contrôles serveur sont implémentés. Des recettes TEST sur les services déployés sont consignées dans les documents spécialisés. <strong>Le LIVE reste fermé</strong> ; le frontend personnel documenté conserve <code>VITE_SUBSCRIPTIONS_ENABLED=false</code>. Les informations contractuelles et les procédures du lancement restent à finaliser.</p>\n<h3>Documents</h3>\n<ul>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/STATUS.md\" rel=\"noopener noreferrer nofollow\">État et preuves</a> : déploiements, recettes et limites datés.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/PRODUCT.md\" rel=\"noopener noreferrer nofollow\">Produit</a> : fonctionnement actuel et règles à préserver.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ROADMAP.md\" rel=\"noopener noreferrer nofollow\">Feuille de route</a> : chantiers restants et limites des preuves.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ARCHITECTURE.md\" rel=\"noopener noreferrer nofollow\">Architecture</a> : frontend et services Firebase/Stripe.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/CURRICULUM.md\" rel=\"noopener noreferrer nofollow\">Catalogue pédagogique</a> et <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/content/WORKFLOW.md\" rel=\"noopener noreferrer nofollow\">workflow de contenu</a>.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/content/CHALLENGES.md\" rel=\"noopener noreferrer nofollow\">Défis</a> et <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/CHALLENGE_AI.md\" rel=\"noopener noreferrer nofollow\">service IA historique</a>.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/SUBSCRIPTIONS.md\" rel=\"noopener noreferrer nofollow\">Abonnements personnels</a> et <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/WORLD_RANKING.md\" rel=\"noopener noreferrer nofollow\">classement mondial</a>.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ENTERPRISE_PRODUCT.md\" rel=\"noopener noreferrer nofollow\">Produit Entreprise</a>, <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ENTERPRISE_BACKEND.md\" rel=\"noopener noreferrer nofollow\">backend</a> et <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ENTERPRISE_BILLING.md\" rel=\"noopener noreferrer nofollow\">facturation</a>.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/content/REPORTS.md\" rel=\"noopener noreferrer nofollow\">Signalements assistés</a> et <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/LEGAL_LAUNCH.md\" rel=\"noopener noreferrer nofollow\">préparation du lancement</a>.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/VISION.md\" rel=\"noopener noreferrer nofollow\">Vision initiale</a> : propositions historiques, à lire avec les décisions actuelles du produit.</li>\n</ul>\n<h3>Développement et vérifications</h3>\n<p>Utiliser Node 24+. Après <code>npm ci</code>, lancer <code>npm run dev</code> et ouvrir <code>http://localhost:3000/</code>. <code>/</code> présente le tableau de bord connecté, <code>/today</code> les sessions, <code>/courses</code> les parcours, <code>/reviews</code> uniquement les cartes dues et <code>/library</code> les relectures. <code>/enterprise</code> ouvre les organisations du compte.</p>\n<p>Avant de lancer la suite complète, installer les trois ensembles de dépendances depuis la racine : <code>npm ci</code>, <code>npm ci --prefix functions</code> et <code>npm ci --prefix tests/challenge-ai</code>. La suite racine importe aussi les modules serveur.</p>\n<ul>\n<li><code>npm run build</code> : vérification TypeScript et bundle de production.</li>\n<li><code>npm test</code> : tests locaux, y compris logique pédagogique, contenu et serveur.</li>\n<li><code>npm --prefix functions ci</code>, puis <code>npm run functions:build</code> et <code>npm run functions:test</code> : vérification du serveur.</li>\n<li><a href=\"https://github.com/ClemNTTS/MemStack/blob/main/tests/challenge-ai/README.md\" rel=\"noopener noreferrer nofollow\">Tests émulateurs</a> : autorisations, transactions et authentification.</li>\n<li><code>npm run reports:check</code> : contrôle du worker sans appel réseau ; <code>reports:process</code> traite de vrais signalements et nécessite les secrets configurés.</li>\n</ul>\n<p>Firestore synchronise progression et préférences. Les réglages cloud priment ; les anciens réglages locaux migrent seulement en l’absence de document cloud. Une sauvegarde n’est confirmée qu’après accusé serveur. Le cache aide à reprendre une sauvegarde interrompue et ne donne pas accès à un apprentissage hors ligne.</p>\n<h3>Déploiement</h3>\n<p>Le workflow <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/.github/workflows/pages.yml\" rel=\"noopener noreferrer nofollow\">Pages</a> teste, vérifie les autorisations sur émulateurs, construit avec une base <code>/</code>, puis publie <code>dist/</code> sur <a href=\"https://memstack.fr\" rel=\"noopener noreferrer nofollow\">memstack.fr</a>. Dans Settings → Pages, sélectionner <strong>GitHub Actions</strong>. La production utilise des routes à fragment (<code>#/today</code>) ; le développement local utilise <code>/today</code>. Le domaine de connexion doit être autorisé dans Firebase Auth.</p>\n<p>Les fonctions et règles Firebase ont leur propre procédure de publication : le déploiement Pages ne les publie pas. Respecter l’ordre et les drapeaux décrits dans <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/SUBSCRIPTIONS.md\" rel=\"noopener noreferrer nofollow\">SUBSCRIPTIONS.md</a> et la <a href=\"https://github.com/ClemNTTS/MemStack/blob/main/docs/ENTERPRISE_DEPLOYMENT_20261015.md\" rel=\"noopener noreferrer nofollow\">recette Entreprise</a>. Ne jamais publier de secrets ni de fichiers <code>.env</code>, ni activer facturation ou déploiement serveur sans autorisation explicite du propriétaire.</p>",
+        "excerpt": "MemStack aide à consolider des connaissances par des leçons courtes et la répétition espacée. Deux espaces partagent le même compte : Développement, pour les connaissances techniques, et Entreprise, pour apprendre à travailler avec l’IA en équipe. Leurs contenus, progressions,…",
+        "truncated": false
+      },
+      "cover": null,
+      "gallery": [],
+      "accentColor": "#82E5CB",
+      "localCaseStudy": {
+        "fr": "memstack-fr",
+        "en": "memstack-en"
+      },
+      "remoteCaseStudy": null,
+      "demo": "spaced-repetition"
+    },
+    {
+      "id": 1308679035,
+      "name": "MailPilot",
+      "slug": "mailpilot",
+      "title": "MailPilot",
+      "url": "https://github.com/ClemNTTS/MailPilot",
+      "demoUrl": null,
+      "description": null,
+      "summary": {
+        "fr": "Transforme les e-mails entrants en dossiers métier structurés, contrôlés et auditables : extraction par IA, contrôles déterministes, validation humaine.",
+        "en": "Turns incoming emails into structured, checked and auditable business cases: AI extraction, deterministic checks, human review."
+      },
+      "category": "automation",
+      "kind": "personal",
+      "status": null,
+      "featured": true,
+      "priority": 2,
+      "topics": [],
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "share": 0.6325
+        },
+        {
+          "name": "TypeScript",
+          "share": 0.3591
+        },
+        {
+          "name": "Bicep",
+          "share": 0.0049
+        },
+        {
+          "name": "CSS",
+          "share": 0.0022
+        },
+        {
+          "name": "Dockerfile",
+          "share": 0.0008
+        },
+        {
+          "name": "JavaScript",
+          "share": 0.0005
+        }
+      ],
+      "stack": [
+        {
+          "name": "Next.js",
+          "kind": "core"
+        },
+        {
+          "name": "FastAPI",
+          "kind": "core"
+        },
+        {
+          "name": "Python",
+          "kind": "core"
+        },
+        {
+          "name": "Mistral",
+          "kind": "core"
+        },
+        {
+          "name": "PostgreSQL",
+          "kind": "core"
+        },
+        {
+          "name": "pgvector",
+          "kind": "core"
+        },
+        {
+          "name": "Celery",
+          "kind": "core"
+        },
+        {
+          "name": "Redis",
+          "kind": "core"
+        },
+        {
+          "name": "Pydantic",
+          "kind": "core"
+        },
+        {
+          "name": "Docker",
+          "kind": "core"
+        },
+        {
+          "name": "React",
+          "kind": "core"
+        },
+        {
+          "name": "Tailwind CSS",
+          "kind": "core"
+        },
+        {
+          "name": "Radix UI",
+          "kind": "core"
+        },
+        {
+          "name": "TanStack Query",
+          "kind": "core"
+        }
+      ],
+      "createdAt": "2026-07-22T10:20:38Z",
+      "pushedAt": "2026-07-24T16:49:39Z",
+      "stars": 0,
+      "forks": 0,
+      "license": null,
+      "archived": false,
+      "documented": true,
+      "readme": {
+        "html": "<h3>MailPilot</h3>\n<p>MailPilot transforme les e-mails entrants en dossiers métier structurés, contrôlés et auditables. Le scénario de référence est l’onboarding fournisseur : réception IMAP, extraction Mistral, contrôle d’IBAN, demande automatique de RIB, enrichissement du même dossier, revue humaine, analyse de procédures citée et génération Office.</p>\n<p>L’interface et les messages utilisateur sont en français. Le code, les modèles et les contrats API utilisent l’anglais.</p>\n<h3>Fonctionnalités</h3>\n<ul>\n<li>comptes locaux multi-tenant et rôles <code>admin</code>, <code>operator</code>, <code>reviewer</code>, <code>viewer</code> ;</li>\n<li>cookies HTTP-only, rotation des refresh tokens, Argon2 et protection CSRF ;</li>\n<li>boîtes IMAP/SMTP réelles avec diagnostic séparé et synchronisation Celery Beat toutes les cinq minutes ;</li>\n<li>déduplication UID, <code>Message-ID</code>, hash du message et clé d’envoi automatique ;</li>\n<li>rattachement strict des réponses au dossier existant ;</li>\n<li>stockage S3/MinIO, contrôle MIME, taille, macro, chiffrement et antivirus ClamAV optionnel ;</li>\n<li>extraction PDF, OCR, DOCX, PPTX, XLSX, TXT, CSV, images et messages joints ;</li>\n<li>extraction Mistral à sortie JSON validée par Pydantic ;</li>\n<li>validateurs déterministes et cohérences interchamps configurables ;</li>\n<li>pipeline persistant, idempotent et relançable par étape ;</li>\n<li>procédures versionnées, embeddings pgvector, recherche hybride et citations obligatoires ;</li>\n<li>revue humaine avec affectation, verrouillage, décision et audit ;</li>\n<li>templates DOCX, PPTX et XLSX versionnés avec variables simples ;</li>\n<li>métriques techniques et IA, logs JSON, OpenTelemetry et Sentry configurables.</li>\n</ul>\n<h3>Architecture</h3>\n<pre><code class=\"language-text\">frontend Next.js ───────┐\n                       ├── FastAPI ── PostgreSQL + pgvector\nIMAP/SMTP ──────────────┘       │\n                               ├── Redis ── Celery worker / scheduler\n                               ├── MinIO ou stockage S3\n                               ├── Mistral\n                               └── ClamAV optionnel\n</code></pre>\n<p>Le backend reste un monolithe modulaire : l’API et les workers partagent les modèles et services métier, mais les opérations longues ne s’exécutent pas dans les requêtes HTTP. Consultez <a href=\"https://github.com/ClemNTTS/MailPilot/blob/main/docs/architecture.md\" rel=\"noopener noreferrer nofollow\">l’architecture détaillée</a>.</p>\n<h3>Prérequis</h3>\n<ul>\n<li>Docker Desktop avec Docker Compose ;</li>\n<li>Node.js 22 pour le développement frontend hors Docker ;</li>\n<li><a href=\"https://docs.astral.sh/uv/\" rel=\"noopener noreferrer nofollow\"><code>uv</code></a> pour toute commande Python hors Docker.</li>\n</ul>\n<p>Python doit toujours être lancé avec <code>uv run</code>. Aucun environnement <code>pip</code> manuel n’est nécessaire.</p>\n<h3>Démarrage local</h3>\n<ol>\n<li><p>Copier <code>.env.example</code> vers <code>.env</code>.</p>\n</li>\n<li><p>Générer des secrets forts :</p>\n<pre><code class=\"language-powershell\">uv run python -c \"import secrets; print(secrets.token_urlsafe(48))\"\nuv run python -c \"from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())\"\n</code></pre>\n</li>\n<li><p>Renseigner <code>SECRET_KEY</code>, <code>FERNET_KEY</code> et, pour les appels IA réels, <code>MISTRAL_API_KEY</code>.</p>\n</li>\n<li><p>Lancer :</p>\n<pre><code class=\"language-powershell\">docker compose up --build\n</code></pre>\n</li>\n<li><p>Ouvrir :</p>\n<ul>\n<li>application : <a href=\"http://localhost:3000/login\" rel=\"noopener noreferrer nofollow\">http://localhost:3000/login</a> ;</li>\n<li>OpenAPI : <a href=\"http://localhost:8000/docs\" rel=\"noopener noreferrer nofollow\">http://localhost:8000/docs</a> ;</li>\n<li>Mailpit : <a href=\"http://localhost:8025\" rel=\"noopener noreferrer nofollow\">http://localhost:8025</a> ;</li>\n<li>console MinIO : <a href=\"http://localhost:9001\" rel=\"noopener noreferrer nofollow\">http://localhost:9001</a>.</li>\n</ul>\n</li>\n</ol>\n<p>Le compte de démonstration initial est <code>admin@demo.mailpilot.fr</code> / <code>ChangeMe123!</code>. Changez ce mot de passe avant tout environnement partagé.</p>\n<p>ClamAV est optionnel :</p>\n<pre><code class=\"language-powershell\">docker compose --profile security up --build\n</code></pre>\n<h3>Configuration d’une boîte IMAP/SMTP</h3>\n<p>Dans <strong>Boîtes e-mail</strong>, cliquez sur <strong>Connecter une boîte</strong>. L’assistant propose des\npréconfigurations pour Gmail, Google Workspace, Outlook.com, Microsoft 365,\nOVHcloud, Infomaniak, IONOS et Mailpit. Saisir l’adresse e-mail suffit à détecter\nautomatiquement les fournisseurs connus ; <strong>Serveur personnalisé</strong> reste disponible\npour tout autre hébergeur. Les boîtes créées avant cette évolution restent modifiables.</p>\n<p>Vérifiez ensuite :</p>\n<ul>\n<li>adresse et nom d’affichage ;</li>\n<li>hôte et port IMAP ;</li>\n<li>hôte et port SMTP ;</li>\n<li>sécurité SMTP : détection automatique, SSL/TLS 465, STARTTLS 587 ou mode local Mailpit ;</li>\n<li>identifiant et mot de passe ou mot de passe d’application ;</li>\n<li>type de dossier publié ;</li>\n<li>activation éventuelle des réponses automatiques.</li>\n</ul>\n<p>Chaque fournisseur affiche une aide adaptée et un lien vers sa documentation\nofficielle. Gmail et Google Workspace demandent généralement un mot de passe\nd’application lorsque la validation en deux étapes est active. Microsoft peut\nrefuser l’authentification IMAP/SMTP classique selon la politique de l’organisation ;\nl’assistant le signale et permet alors de choisir directement OAuth, sans migration\ndes boîtes IMAP/SMTP déjà enregistrées.</p>\n<h3>OAuth Gmail et Microsoft 365</h3>\n<p>Dans <strong>Boîtes e-mail</strong>, choisissez Gmail, Google Workspace, Outlook ou\nMicrosoft 365, puis la méthode <strong>OAuth sécurisé</strong>. Après l’enregistrement,\nMailPilot ouvre le consentement officiel du fournisseur et ne demande aucun mot\nde passe.</p>\n<p>Configuration développeur :</p>\n<pre><code class=\"language-env\">GOOGLE_OAUTH_CLIENT_ID=\nGOOGLE_OAUTH_CLIENT_SECRET=\nGOOGLE_OAUTH_REDIRECT_URI=http://localhost:8000/api/v1/oauth/gmail/callback\nMICROSOFT_OAUTH_CLIENT_ID=\nMICROSOFT_OAUTH_CLIENT_SECRET=\nMICROSOFT_OAUTH_TENANT=common\nMICROSOFT_OAUTH_REDIRECT_URI=http://localhost:8000/api/v1/oauth/microsoft/callback\n</code></pre>\n<p>Autorisez exactement les URI de redirection ci-dessus dans Google Cloud et\nMicrosoft Entra. Les permissions demandées sont limitées à la lecture de la\nboîte et à l’envoi. Les jetons sont chiffrés, rafraîchis avant expiration,\nrévocables depuis la liste des boîtes et isolés par organisation.</p>\n<p>Le bouton <strong>Connexion de démonstration</strong> n’est disponible qu’hors production.\nIl utilise un double déterministe, porte clairement la mention « Aucun appel\nfournisseur » et ne nécessite aucun identifiant réel. La CI utilise uniquement\nce double.</p>\n<h3>Portail externe sécurisé</h3>\n<p>Depuis le détail d’un dossier, cliquez sur <strong>Créer un lien sécurisé</strong> :</p>\n<ol>\n<li>vérifiez l’adresse du correspondant ;</li>\n<li>sélectionnez uniquement les champs qu’il peut voir ou corriger ;</li>\n<li>indiquez les documents demandés ;</li>\n<li>générez puis copiez le lien.</li>\n</ol>\n<p>Par défaut, le lien expire après 72 heures et une utilisation. Il peut être\nrévoqué immédiatement depuis le même dialogue. Le correspondant n’a pas besoin\nde compte MailPilot et ne voit ni les validations internes, ni l’audit, ni les\nautres données du dossier.</p>\n<p>Le jeton comporte 256 bits d’aléa, une expiration signée par HMAC et seul son\nhash est conservé durablement. Chaque dépôt\nest limité en fréquence puis passe par les contrôles de taille, nom, MIME réel,\nhash, antivirus optionnel et pipeline commun. L’utilisation, la révocation et\nles données effectivement reçues sont auditées sans journaliser le jeton,\nl’adresse IP brute ou l’agent utilisateur brut.</p>\n<p>Enregistrez, puis lancez le diagnostic. Il contrôle IMAP et SMTP séparément et\npropose une action précise pour chaque échec (hôte, port, SSL 465, STARTTLS 587,\nmot de passe d’application ou politique du fournisseur). Les secrets ne sont jamais\nréaffichés ni inclus dans le diagnostic. Le mode <code>plain</code> sans authentification est\nréservé à Mailpit local (<code>mailpit:1025</code>) et ne doit pas être utilisé avec une boîte\nexterne.</p>\n<p>Le scheduler lance <code>sync_all_mailboxes</code> toutes les cinq minutes pour les boîtes dont la synchronisation automatique est activée. Le bouton <strong>Synchroniser</strong> déclenche une exécution immédiate. La durée, le nombre de messages, le dernier UID et l’erreur éventuelle sont visibles dans l’interface.</p>\n<h3>Tester sans effet réel avec le sandbox</h3>\n<p>La page <strong>Sandbox</strong> permet aux administrateurs, opérateurs et relecteurs de choisir\nune version précise de type de dossier, saisir un e-mail ou importer un fichier\n<code>.eml</code>, puis observer l’extraction, les preuves, les validations, la complétude, la\ndécision, le RAG et l’aperçu de réponse étape par étape.</p>\n<p>Le mode <strong>Simulé</strong> utilise le double déterministe des tests. Le mode <strong>Mistral réel</strong>\nutilise la clé configurée lorsqu’elle est disponible et revient explicitement au\nmode simulé sinon. Dans les deux cas :</p>\n<ul>\n<li>aucun dossier, e-mail ou fichier de production n’est créé ou modifié ;</li>\n<li>aucune réponse n’est envoyée ;</li>\n<li>le contenu importé reste une donnée non fiable et les tentatives d’instruction\nsont signalées puis ignorées ;</li>\n<li>seul le scénario textuel et son diagnostic sont conservés dans un historique\ntenant-isolé, comparable et supprimable.</li>\n</ul>\n<h3>Installer un parcours depuis le catalogue</h3>\n<p>La page <strong>Catalogue</strong> fournit sept parcours prêts à adapter : onboarding fournisseur,\nfactures, candidature RH, ouverture de compte client, sinistre, demande d’achat et\nréclamation client. L’aperçu présente avant installation les champs, documents,\ncohérences, seuils et scénarios inclus.</p>\n<p>Le bouton <strong>Installer</strong> crée une nouvelle famille de type de dossier en brouillon,\nainsi qu’une procédure fictive indexée et un template DOCX. Il ne publie rien et\nn’écrase jamais un type existant. Après installation :</p>\n<ol>\n<li>ouvrir le brouillon ;</li>\n<li>adapter les champs, règles, réponses et seuils ;</li>\n<li>utiliser <strong>Tester</strong> ou le <strong>Sandbox</strong> ;</li>\n<li>publier uniquement lorsque les contrôles sont satisfaits.</li>\n</ol>\n<p>L’action <strong>Créer une mise à jour</strong> produit une version brouillon supplémentaire liée\nà la précédente. La version publiée et les dossiers qui l’utilisent restent\ninchangés jusqu’à une publication volontaire.</p>\n<h3>Traiter les exceptions opérationnelles</h3>\n<p>Le <strong>Centre des exceptions</strong> rassemble automatiquement les faibles confiances,\ndocuments absents ou illisibles, incohérences, changements d’IBAN, doublons,\ninstructions malveillantes, erreurs techniques, réponses bloquées et SLA dépassés.\nLe scheduler actualise cette détection toutes les 60 secondes ; le bouton\n<strong>Actualiser les détections</strong> permet de la relancer immédiatement.</p>\n<p>Pour traiter une exception :</p>\n<ol>\n<li>filtrer ou appliquer une vue enregistrée ;</li>\n<li>ouvrir <strong>Examiner</strong> pour lire la cause, le risque, les preuves et les actions\nrecommandées ;</li>\n<li>prendre en charge l’exception afin de la verrouiller ;</li>\n<li>l’assigner, ajuster sa priorité et ajouter les commentaires utiles ;</li>\n<li>documenter la résolution puis cliquer sur <strong>Résoudre et recalculer</strong>.</li>\n</ol>\n<p>La résolution recalcule les validations et la complétude du dossier lorsque\nnécessaire, libère le verrou et écrit un événement d’audit. Les cases à cocher\npermettent également l’assignation et la priorisation groupées.</p>\n<h3>Démonstration fournisseur</h3>\n<p>Les six scénarios sont décrits dans <a href=\"https://github.com/ClemNTTS/MailPilot/blob/main/sample-data/onboarding-scenarios.md\" rel=\"noopener noreferrer nofollow\">sample-data/onboarding-scenarios.md</a>. Ils couvrent :</p>\n<ol>\n<li>dossier complet ;</li>\n<li>RIB manquant ;</li>\n<li>réponse dans le même fil avec le RIB ;</li>\n<li>titulaire incohérent ;</li>\n<li>document illisible ;</li>\n<li>tentative de prompt injection.</li>\n</ol>\n<p>Exécuter le parcours complet contre l’environnement Docker :</p>\n<pre><code class=\"language-powershell\">cd backend\nuv run python scripts/run_demo.py --run-id recette\n</code></pre>\n<p>Le script importe les EML via la même chaîne d’ingestion que l’IMAP, attend les exécutions Celery et vérifie le rattachement, la demande de complément, les revues, les citations et la génération DOCX.</p>\n<p>Pour une recette entièrement locale dont les réponses sont inspectées dans Mailpit :</p>\n<pre><code class=\"language-powershell\">uv run python scripts/run_demo.py --local-mailpit --run-id recette-locale\n</code></pre>\n<p>Pour régénérer les fichiers de démonstration :</p>\n<pre><code class=\"language-powershell\">cd backend\nuv run python scripts/build_demo_fixtures.py\n</code></pre>\n<h3>Migrations</h3>\n<p>Depuis <code>backend</code> :</p>\n<pre><code class=\"language-powershell\">uv run alembic upgrade head\nuv run alembic revision --autogenerate -m \"description\"\nuv run alembic downgrade -1\n</code></pre>\n<p>Le conteneur API applique <code>alembic upgrade head</code> au démarrage.</p>\n<h3>Qualité et tests</h3>\n<p>Backend :</p>\n<pre><code class=\"language-powershell\">cd backend\nuv run --extra dev pytest -q\nuv run --extra dev ruff check app tests\nuv run --extra dev mypy app\n</code></pre>\n<p>Frontend :</p>\n<pre><code class=\"language-powershell\">cd frontend\nnpm ci\nnpm run lint\nnpm test\nnpm run build\nnpm run test:e2e\n</code></pre>\n<p>Playwright attend l’application sur <code>http://localhost:3000</code>. La suite vérifie toutes les pages principales, les erreurs console, la création d’un type, l’ajout d’un champ, l’assistant mail, la recherche dossier et le RAG.</p>\n<h3>Pipeline</h3>\n<p>Chaque exécution conserve statut, tentatives, durée, erreur, métriques et coût IA pour les étapes suivantes :</p>\n<pre><code class=\"language-text\">ingestion → security → antivirus → text_extraction → classification\n→ structured_extraction → normalization → validation → completeness\n→ decision → automatic_response → rag → review → indexing\n</code></pre>\n<p>Une étape ou le pipeline complet peut être relancé depuis l’onglet <strong>Pipeline</strong> d’un dossier. Les clés d’idempotence empêchent la duplication des données et des e-mails.</p>\n<h3>Extraction et Mistral</h3>\n<p><code>MISTRAL_API_KEY</code> active l’adaptateur réel lorsque <code>EXTRACTION_PROVIDER=auto</code>. Les tests et la CI utilisent <code>EXTRACTION_PROVIDER=deterministic</code>, un double borné aux fixtures de démonstration qui n’effectue aucun appel réseau et ne doit pas être utilisé comme moteur d’extraction en production.</p>\n<p>Les contenus importés sont délimités comme données non fiables. La réponse Mistral doit être un JSON strict validé par Pydantic ; une seule tentative de réparation est autorisée. Modèle, tokens, durée, coût, confiance et citations sont conservés.</p>\n<h3>Procédures et RAG</h3>\n<p>Importez une procédure depuis <strong>Procédures</strong>. Le worker :</p>\n<ol>\n<li>sécurise et extrait le fichier ;</li>\n<li>découpe le contenu ;</li>\n<li>calcule les embeddings ;</li>\n<li>écrit les vecteurs pgvector ;</li>\n<li>rend la version interrogeable.</li>\n</ol>\n<p>Chaque conclusion conserve ses chunks et extraits. En l’absence de passage pertinent, l’interface affiche explicitement <strong>Source insuffisante</strong>.</p>\n<h3>Templates Office</h3>\n<p>Les fichiers <code>.docx</code>, <code>.pptx</code> et <code>.xlsx</code> acceptent :</p>\n<pre><code class=\"language-text\">{{company_name}}\n{{case.reference}}\n</code></pre>\n<p>Chaque variable doit être mappée avant publication. Les syntaxes <code>if</code>, <code>each</code> et les variables inconnues sont refusées. Le rendu est généré par Celery, stocké dans MinIO et téléchargé via une URL signée.</p>\n<h3>Sécurité</h3>\n<h3>Assistant d’aide contextuel</h3>\n<p>Un assistant accessible depuis le bouton flottant guide les utilisateurs sur les fonctionnalités de MailPilot, en tenant compte de la page et du rôle. Il est strictement en lecture seule et s’appuie sur une base de connaissance contrôlée, décrite dans <a href=\"https://github.com/ClemNTTS/MailPilot/blob/main/docs/help-assistant.md\" rel=\"noopener noreferrer nofollow\">docs/help-assistant.md</a>. Sans fournisseur IA configuré, son mode déterministe reste disponible pour la démonstration et les tests.</p>\n<h3>Exploitation et intégration des données</h3>\n<p>La liste des dossiers propose un export CSV enrichi avec les champs métier configurés. L’API d’intégration fournit également un export CSV, XLSX ou JSON : <code>GET /api/v1/integrations/export?format=csv|xlsx|json</code>.</p>\n<p>Pour exporter un dossier dans un modèle cible, utilisez <code>GET /api/v1/integrations/cases/{case_id}?mapping_id={mapping_id}</code>. Les mappings sont versionnés et publiés avant utilisation. Les administrateurs configurent ensuite des connecteurs HTTP génériques, ERP, CRM ou GED ; les événements <code>case.completed</code>, <code>case.approved</code>, <code>case.rejected</code> et <code>case.exception</code> sont livrés de façon asynchrone et historisés. Un secret optionnel est chiffré au repos et signe le corps de chaque webhook en HMAC SHA-256 (<code>x-mailpilot-signature</code>).</p>\n<ul>\n<li>secrets de messagerie chiffrés avec Fernet ;</li>\n<li>cookies d’accès et refresh HTTP-only ;</li>\n<li>jeton CSRF double-submit ;</li>\n<li>isolation par <code>organization_id</code> ;</li>\n<li>permissions vérifiées sur chaque ressource ;</li>\n<li>URLs de téléchargement temporaires ;</li>\n<li>contrôle MIME réel et quarantaine ;</li>\n<li>rejet des exécutables, archives suspectes, macros et PDF chiffrés ;</li>\n<li>détection des messages automatiques et des instructions malveillantes ;</li>\n<li>aucune valeur sensible dans les logs ou l’audit.</li>\n</ul>\n<p>En production, activez HTTPS, remplacez tous les secrets de démonstration, configurez Sentry/OTLP, ClamAV et un gestionnaire de secrets.</p>\n<h3>Observabilité</h3>\n<ul>\n<li><code>/api/v1/health/live</code> : processus API ;</li>\n<li><code>/api/v1/health/ready</code> : PostgreSQL, Redis, stockage et fournisseurs ;</li>\n<li><code>/api/v1/metrics</code> : synchronisations, pipeline, latence, volumes, tokens et coûts ;</li>\n<li>logs JSON avec <code>correlation_id</code> ;</li>\n<li><code>SENTRY_DSN</code> et <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> optionnels.</li>\n</ul>\n<h3>Déploiement Azure</h3>\n<p>Le dossier <a href=\"https://github.com/ClemNTTS/MailPilot/blob/main/infrastructure/azure\" rel=\"noopener noreferrer nofollow\">infrastructure/azure</a> contient une base Bicep pour Azure Container Apps. Elle prépare l’environnement, Log Analytics et les quatre applications <code>frontend</code>, <code>backend</code>, <code>worker</code> et <code>scheduler</code>. PostgreSQL, Redis, stockage objet, registre et secrets doivent être fournis comme services managés ou paramètres sécurisés.</p>\n<h3>Dépannage</h3>\n<ul>\n<li><strong>Authentification nécessaire alors que l’interface affiche l’utilisateur</strong> : rechargez la page ; le client tente automatiquement une rotation du refresh token. Vérifiez aussi que les cookies ne sont pas bloqués.</li>\n<li><strong>Connexion IMAP refusée</strong> : vérifiez le port 993, TLS, l’activation IMAP et le mot de passe d’application.</li>\n<li><strong>SMTP 465 échoue</strong> : essayez la configuration STARTTLS 587 proposée par votre fournisseur.</li>\n<li><strong>Mailpit ne reçoit rien</strong> : utilisez <code>mailpit</code>, le port <code>1025</code> et le mode SMTP local sans TLS ni authentification.</li>\n<li><strong>Un e-mail n’apparaît pas</strong> : contrôlez l’état du scheduler, <code>last_sync_at</code>, <code>last_sync_error</code> et les logs du worker.</li>\n<li><strong>Un PDF ne contient aucune donnée</strong> : activez l’OCR, les langues nécessaires et vérifiez la revue <code>document_text_unreadable</code>.</li>\n<li><strong>MinIO indisponible</strong> : contrôlez <code>/api/v1/health/ready</code> et les identifiants S3.</li>\n<li><strong>Mistral non configuré</strong> : les opérations déterministes fonctionnent, mais l’extraction IA réelle nécessite <code>MISTRAL_API_KEY</code>.</li>\n</ul>\n<h3>Limites connues</h3>\n<ul>\n<li>seuls les placeholders Office simples sont pris en charge ;</li>\n<li>le bootstrap fournit un compte de démonstration à remplacer ;</li>\n<li>la préparation Azure ne crée pas automatiquement les services managés coûteux ;</li>\n<li>l’OCR dépend de Tesseract et de ses packs de langues.</li>\n</ul>\n<h3>Roadmap</h3>\n<ul>\n<li>Azure Blob natif en plus de l’interface S3 ;</li>\n<li>tableaux de bord OpenTelemetry prêts à importer ;</li>\n<li>tests de charge et reprise après sinistre ;</li>\n<li>composants de règles visuels plus avancés.</li>\n</ul>",
+        "excerpt": "MailPilot transforme les e-mails entrants en dossiers métier structurés, contrôlés et auditables. Le scénario de référence est l’onboarding fournisseur : réception IMAP, extraction Mistral, contrôle d’IBAN, demande automatique de RIB, enrichissement du même dossier, revue…",
+        "truncated": false
+      },
+      "cover": null,
+      "gallery": [],
+      "accentColor": "#F2C078",
+      "localCaseStudy": {
+        "fr": "mailpilot-fr",
+        "en": "mailpilot-en"
+      },
+      "remoteCaseStudy": null,
+      "demo": "mail-case"
+    },
+    {
+      "id": 1139839299,
+      "name": "elden-chill",
+      "slug": "elden-chill",
+      "title": "Elden Chill",
+      "url": "https://github.com/ClemNTTS/elden-chill",
+      "demoUrl": "https://elden-chill.fr/",
+      "description": "Fan web game in the world of Elden Ring, take your sword and let's defeat some bosses !",
+      "summary": {
+        "fr": "Un jeu de rôle incrémental jouable dans le navigateur, écrit en JavaScript sans framework ni outil de build. Projet de fan, non affilié à FromSoftware.",
+        "en": "An incremental RPG that runs in the browser, written in plain JavaScript with no framework and no build step. A fan project, not affiliated with FromSoftware."
+      },
+      "category": "game",
+      "kind": "personal",
+      "status": null,
+      "featured": false,
+      "priority": 10,
+      "topics": [
+        "css",
+        "fan",
+        "fangame",
+        "html5",
+        "js",
+        "local",
+        "state"
+      ],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 0.8328
+        },
+        {
+          "name": "CSS",
+          "share": 0.0775
+        },
+        {
+          "name": "Python",
+          "share": 0.0635
+        },
+        {
+          "name": "HTML",
+          "share": 0.0262
+        }
+      ],
+      "stack": [
+        {
+          "name": "JavaScript",
+          "kind": "core"
+        },
+        {
+          "name": "HTML",
+          "kind": "core"
+        },
+        {
+          "name": "CSS",
+          "kind": "core"
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "infra"
+        },
+        {
+          "name": "Biome",
+          "kind": "tooling"
+        }
+      ],
+      "createdAt": "2026-01-22T13:39:34Z",
+      "pushedAt": "2026-10-15T07:37:37Z",
+      "stars": 0,
+      "forks": 1,
+      "license": null,
+      "archived": false,
+      "documented": true,
+      "readme": {
+        "html": "<h3>Elden Chill</h3>\n\n<p><strong>Elden Chill</strong> est un jeu de rôle incrémental (idle/clicker) développé par un fan, inspiré de l'univers et de l'atmosphère d'Elden Ring. Il se joue directement dans le navigateur.</p>\n<h3>Gameplay &amp; Fonctionnalités</h3>\n<p>Le jeu se concentre sur une boucle de gameplay simple mais exigeante : préparez votre personnage, partez en expédition, et revenez plus fort!</p>\n<ul>\n<li><strong>Progression Continue :</strong> Votre personnage combat automatiquement, accumulant des runes même lorsque vous êtes inactif.</li>\n<li><strong>Gestion du Risque :</strong> Les runes collectées lors d'une expédition ne sont pas sécurisées. Vous devez choisir le bon moment pour vous replier au camp, au risque de tout perdre en cas de défaite.</li>\n<li><strong>Ferveur :</strong> chaque cycle enchaîné sans repli monte d'un rang : la prime de\nrunes et de butin augmente, les ennemis durcissent. Cette prime n'est <strong>pas</strong>\nencaissée cycle par cycle — elle attend dans une réserve versée au repli\nvolontaire, et perdue à la mort. Enchaîner un cycle de plus est un pari, pas\nun réglage.</li>\n<li><strong>Panoplies :</strong> trois builds enregistrés (arme, armure, accessoire, cendre),\nrechargeables d'un geste pour changer de spécialisation selon la zone.</li>\n<li><strong>Contrats de zone :</strong> un objectif à la fois, renouvelé dès qu'il est\nhonoré, qui donne une raison de retourner dans les zones déjà dépassées.\nTrois raretés : les communes paient en runes, les rares y ajoutent un objet,\nles légendaires offrent un niveau et du butin <strong>introuvable ailleurs</strong>.\nCe butin forme cinq panoplies, une par archétype de build (force, dextérité,\nintelligence, vigueur, afflictions). Les contrats visent la panoplie qui\ncorrespond à votre build et proposent en priorité les pièces qui vous\nmanquent : un set se complète en trois contrats, pas en trente. Ces pièces\narrivent <strong>directement à leur valeur finale</strong> — elles n'ont pas de niveau à\nmonter, parce qu'il aurait fallu des centaines de contrats pour y parvenir.</li>\n<li><strong>Optimisation de \"Build\" :</strong> Avec seulement 3 emplacements d'équipement, chaque choix est crucial. Combinez les objets pour créer des synergies puissantes.</li>\n<li><strong>Système de Butin (Loot) :</strong> Vaincre les boss garantit l'obtention d'un objet. Trouver des copies d'un même objet permet de l'améliorer.</li>\n<li><strong>Plusieurs Zones :</strong> Explorez différents biomes, chacun avec ses propres monstres et son boss redoutable.</li>\n<li><strong>Sauvegarde Locale Scellee :</strong> Votre progression vit dans le navigateur, dans une enveloppe signee qui detecte toute modification manuelle.</li>\n</ul>\n<h3>Sauvegarde</h3>\n<p>La progression est stockee dans le <code>localStorage</code> du navigateur. Il n'y a ni\ncompte, ni serveur, ni connexion : le jeu est jouable hors ligne.</p>\n<p>Chaque sauvegarde est scellee par <a href=\"https://github.com/ClemNTTS/elden-chill/blob/main/save-crypto.js\" rel=\"noopener noreferrer nofollow\"><code>save-crypto.js</code></a> :</p>\n<ul>\n<li>le contenu est masque par un keystream derive d'une clef reconstruite a l'execution ;</li>\n<li>un HMAC-SHA256 tronque accompagne l'enveloppe, ce qui permet de detecter toute retouche ;</li>\n<li>une copie de secours est conservee en permanence, et une sauvegarde refusee est\nmise en quarantaine (cle <code>eldenChillSaveRejected</code>) plutot que supprimee.</li>\n</ul>\n<p>Cles utilisees dans le <code>localStorage</code> :</p>\n<table>\n<thead>\n<tr>\n<th>Cle</th>\n<th>Contenu</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>eldenChillSave</code></td>\n<td>enveloppe scellee courante</td>\n</tr>\n<tr>\n<td><code>eldenChillSaveBackup</code></td>\n<td>enveloppe precedente</td>\n</tr>\n<tr>\n<td><code>eldenChillSaveMeta</code></td>\n<td>metadonnees en clair (date, sequence, version)</td>\n</tr>\n<tr>\n<td><code>eldenChillSaveRejected</code></td>\n<td>sauvegarde refusee, conservee pour inspection</td>\n</tr>\n<tr>\n<td><code>eldenChillClientPrefs</code></td>\n<td>preferences visuelles, propres au navigateur</td>\n</tr>\n</tbody></table>\n<p><strong>A ne pas confondre avec de la securite.</strong> La clef est livree au navigateur avec\nle reste du bundle : quelqu'un de motive la retrouvera. Le scellement sert a\nempecher l'edition triviale d'une sauvegarde, pas a proteger un secret.</p>\n<p>Un auto-test est disponible depuis la console :</p>\n<pre><code class=\"language-js\">const { selfTest } = await import(\"./save-crypto.js\");\nselfTest(); // { shaOk: true, roundTripOk: true, tamperOk: true }\n</code></pre>\n<h3>Comment Jouer ?</h3>\n<p>Le jeu utilise des modules ES : il doit etre servi en HTTP, pas ouvert\ndirectement depuis le disque.</p>\n<pre><code class=\"language-bash\">python -m http.server 8123\n</code></pre>\n<p>Puis ouvrez <code>http://localhost:8123</code> dans un navigateur moderne.</p>\n<h3>Tests</h3>\n<p>Le moteur se teste hors navigateur, sans aucune dependance : le lanceur\nintegre de Node et le bouchon DOM de <a href=\"https://github.com/ClemNTTS/elden-chill/blob/main/tools/headless-stub.mjs\" rel=\"noopener noreferrer nofollow\"><code>tools/headless-stub.mjs</code></a>\nsuffisent.</p>\n<pre><code class=\"language-bash\">npm test\n</code></pre>\n<p>La suite couvre les effets de cendres, les points de competence critique, les\nformules de PV et de soin, l'assainissement des sauvegardes, la Ferveur, les\npanoplies, les contrats, et des garde-fous d'architecture (voir\n<a href=\"https://github.com/ClemNTTS/elden-chill/blob/main/tests/\" rel=\"noopener noreferrer nofollow\"><code>tests/</code></a>). Chaque cas est ecrit a partir d'une\nregression reelle : la premiere version de ces tests a ete validee en\nreintroduisant les bugs d'origine et en verifiant qu'ils echouaient.</p>\n<p>Le lint et le formatage passent par Biome :</p>\n<pre><code class=\"language-bash\">npm run lint\n</code></pre>\n<p>En CI, le lint est <strong>bloquant sur les fichiers que la branche modifie</strong>, et\nseulement informatif sur le reste : 142 constats subsistent sur la base\nexistante. Les rendre bloquants d'emblee exigerait un nettoyage de 16 000\nlignes avant toute autre contribution ; les ignorer laisserait la dette\ngrossir. La ligne est donc tenue la ou elle se tient — le code ecrit\naujourd'hui doit etre propre, le reste attend son tour.</p>\n<p><code>organizeImports</code> est desactive dans <code>biome.json</code> : la regle deplace les\nimports AVANT les commentaires d'en-tete qui expliquent pourquoi chaque module\nexiste, ce qui rend ces fichiers moins lisibles, pas plus.</p>\n<h3>Architecture</h3>\n<p>Les modules se repartissent en deux couches, et la frontiere est verifiee par\nun test :</p>\n<ul>\n<li><strong>donnees</strong> — <code>state.js</code>, <code>item.js</code>, <code>ashes.js</code>, <code>constants.js</code>, <code>items/*</code>,\n<code>shared/*</code>... Ces modules ne doivent jamais importer l'affichage.</li>\n<li><strong>runtime</strong> — <code>ui.js</code>, <code>combat.js</code>, <code>core.js</code>, <code>game.js</code>...</li>\n</ul>\n<p>Chaque couche est recursive de l'interieur, ce qui est assume. Ce qui est\ninterdit, c'est qu'un cycle traverse la frontiere : c'etait le cas de\n<code>ashes.js -&gt; combat.js</code>, <code>item.js -&gt; ui.js</code> et <code>ui.js -&gt; game.js</code>, et cela\nrendait le moteur impossible a importer hors navigateur — donc intestable.</p>\n<h3>Technologies Utilisées</h3>\n<p>Ce projet est volontairement simple et est construit avec des technologies web de base :</p>\n<ul>\n<li><strong>JavaScript</strong> (ES6+ Modules)</li>\n<li><strong>HTML5</strong></li>\n<li><strong>CSS3</strong></li>\n</ul>\n<p>Il n'y a pas de frameworks, de dépendances ou d'outils de build.</p>\n<hr />\n<h4>Clause de non-responsabilité (Disclaimer)</h4>\n<p>Ce projet est une œuvre de fan à but non lucratif, créée par pur divertissement. Il n'est en aucun cas affilié, approuvé ou sponsorisé par FromSoftware.</p>\n<p><strong>Elden Ring</strong> et tous les éléments associés (noms, personnages, univers) sont la propriété intellectuelle exclusive de <strong>FromSoftware Inc.</strong> Tous les droits leur sont réservés.</p>",
+        "excerpt": "Elden Chill est un jeu de rôle incrémental (idle/clicker) développé par un fan, inspiré de l'univers et de l'atmosphère d'Elden Ring. Il se joue directement dans le navigateur.",
+        "truncated": false
+      },
+      "cover": null,
+      "gallery": [],
+      "accentColor": "#D9B26A",
+      "localCaseStudy": {
+        "fr": "elden-chill-fr",
+        "en": "elden-chill-en"
+      },
+      "remoteCaseStudy": null,
+      "demo": null
+    },
+    {
+      "id": 1144682448,
+      "name": "wiki-elden-chill",
+      "slug": "wiki-elden-chill",
+      "title": "Wiki Elden Chill",
+      "url": "https://github.com/ClemNTTS/wiki-elden-chill",
+      "demoUrl": null,
+      "description": "Wiki for my elden-chill game",
+      "summary": {
+        "fr": "La documentation du jeu Elden Chill, générée avec VitePress.",
+        "en": "The documentation for the Elden Chill game, built with VitePress."
+      },
+      "category": "tooling",
+      "kind": "personal",
+      "status": null,
+      "featured": false,
+      "priority": 40,
+      "topics": [],
+      "primaryLanguage": null,
+      "languages": [],
+      "stack": [
+        {
+          "name": "VitePress",
+          "kind": "core"
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "infra"
+        },
+        {
+          "name": "Vue",
+          "kind": "tooling"
+        }
+      ],
+      "createdAt": "2026-01-28T23:41:15Z",
+      "pushedAt": "2026-09-24T15:41:59Z",
+      "stars": 0,
+      "forks": 0,
+      "license": null,
+      "archived": false,
+      "documented": true,
+      "readme": null,
+      "cover": null,
+      "gallery": [],
+      "accentColor": null,
+      "localCaseStudy": null,
+      "remoteCaseStudy": null,
+      "demo": null
+    },
+    {
+      "id": 874645478,
+      "name": "kaggle-titanic",
+      "slug": "kaggle-titanic",
+      "title": "Kaggle Titanic",
+      "url": "https://github.com/ClemNTTS/kaggle-titanic",
+      "demoUrl": null,
+      "description": "My contribution for the Kaggle exercice named Titanic, i already reached 0.79+ accuracy with this code. I should clear the code, when i take the time i guess ...",
+      "summary": {},
+      "category": "data",
+      "kind": "experiment",
+      "status": null,
+      "featured": false,
+      "priority": 60,
+      "topics": [],
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "share": 1
+        }
+      ],
+      "stack": [
+        {
+          "name": "Python",
+          "kind": "core"
+        }
+      ],
+      "createdAt": "2024-10-18T07:52:31Z",
+      "pushedAt": "2024-10-29T13:36:08Z",
+      "stars": 0,
+      "forks": 0,
+      "license": null,
+      "archived": false,
+      "documented": true,
+      "readme": null,
+      "cover": null,
+      "gallery": [],
+      "accentColor": null,
+      "localCaseStudy": null,
+      "remoteCaseStudy": null,
+      "demo": null
+    }
+  ]
+}

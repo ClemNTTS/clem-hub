@@ -1,0 +1,265 @@
+---
+/**
+ * Clin d'œil aux échecs : un mat en un coup (mat du couloir).
+ * Position fixe et solution unique — pas de moteur d'échecs embarqué.
+ */
+import type { Lang } from '@/config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const copy = {
+  fr: {
+    title: 'Mat en un',
+    prompt: 'Les blancs jouent et gagnent. Choisis une pièce, puis sa case d’arrivée.',
+    win: 'Échec et mat. Le roi noir est enfermé derrière ses propres pions.',
+    miss: 'Pas mat. Regarde la dernière rangée.',
+    reset: 'Rejouer',
+    empty: 'case vide',
+    names: { K: 'Roi blanc', R: 'Tour blanche', P: 'Pion blanc', k: 'Roi noir', n: 'Cavalier noir', p: 'Pion noir' },
+  },
+  en: {
+    title: 'Mate in one',
+    prompt: 'White to play and win. Pick a piece, then its destination square.',
+    win: 'Checkmate. The black king is trapped behind its own pawns.',
+    miss: 'Not mate. Look at the back rank.',
+    reset: 'Play again',
+    empty: 'empty square',
+    names: { K: 'White king', R: 'White rook', P: 'White pawn', k: 'Black king', n: 'Black knight', p: 'Black pawn' },
+  },
+}[lang];
+
+const position: Record<string, keyof typeof copy.names> = {
+  g1: 'K', a1: 'R', f2: 'P', g2: 'P', h2: 'P',
+  g8: 'k', f7: 'p', g7: 'p', h7: 'p', b6: 'p', c3: 'n',
+};
+const glyph = { K: '♚', R: '♜', P: '♟', k: '♚', n: '♞', p: '♟' } as const;
+const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+const squares = [8, 7, 6, 5, 4, 3, 2, 1].flatMap((rank) => files.map((file) => `${file}${rank}`));
+---
+
+<div
+  class="chess"
+  data-chess
+  data-solution="a1-a8"
+  data-msg-win={copy.win}
+  data-msg-miss={copy.miss}
+  data-msg-prompt={copy.prompt}
+>
+  <div class="chess__board" role="group" aria-label={copy.title}>
+    {
+      squares.map((sq, i) => {
+        const piece = position[sq];
+        const dark = (i + Math.floor(i / 8)) % 2 === 1;
+        const white = piece ? piece === piece.toUpperCase() : false;
+        return (
+          <button
+            type="button"
+            class="chess__sq"
+            data-sq={sq}
+            data-dark={dark}
+            data-piece={piece ?? ''}
+            data-side={piece ? (white ? 'w' : 'b') : ''}
+            data-empty-label={copy.empty}
+            aria-label={`${sq} — ${piece ? copy.names[piece] : copy.empty}`}
+            tabindex={white ? 0 : -1}
+          >
+            {piece ? `${glyph[piece]}︎` : ''}
+          </button>
+        );
+      })
+    }
+  </div>
+  <div class="chess__side">
+    <p class="eyebrow">{copy.title}</p>
+    <p class="chess__msg" data-chess-msg aria-live="polite">{copy.prompt}</p>
+    <button type="button" class="link chess__reset" data-chess-reset hidden>{copy.reset}</button>
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const squares = [...root.querySelectorAll<HTMLButtonElement>('.chess__sq')];
+    const initial = squares.map((s) => ({ html: s.textContent ?? '', piece: s.dataset.piece, side: s.dataset.side, label: s.getAttribute('aria-label') ?? '', tab: s.tabIndex }));
+    const msg = root.querySelector<HTMLElement>('[data-chess-msg]')!;
+    const reset = root.querySelector<HTMLButtonElement>('[data-chess-reset]')!;
+    let from: HTMLButtonElement | null = null;
+    let done = false;
+
+    const select = (sq: HTMLButtonElement | null) => {
+      from?.removeAttribute('data-selected');
+      from = sq;
+      sq?.setAttribute('data-selected', '');
+      // Une fois une pièce choisie, toutes les cases deviennent atteignables au clavier.
+      squares.forEach((s, i) => (s.tabIndex = sq ? 0 : (initial[i]?.tab ?? -1)));
+    };
+
+    squares.forEach((sq) =>
+      sq.addEventListener('click', () => {
+        if (done) return;
+        if (sq.dataset.side === 'w') return select(sq === from ? null : sq);
+        if (!from) return;
+        const move = `${from.dataset.sq}-${sq.dataset.sq}`;
+        if (move === root.dataset.solution) {
+          sq.textContent = from.textContent;
+          sq.dataset.side = 'w';
+          sq.setAttribute('data-mate', '');
+          from.textContent = '';
+          from.dataset.side = '';
+          root.querySelector('[data-piece="k"]')?.setAttribute('data-mated', '');
+          select(null);
+          done = true;
+          msg.textContent = root.dataset.msgWin ?? '';
+          root.dataset.state = 'won';
+          reset.hidden = false;
+        } else {
+          msg.textContent = root.dataset.msgMiss ?? '';
+          root.dataset.state = 'miss';
+          window.setTimeout(() => delete root.dataset.state, 450);
+          select(null);
+        }
+      }),
+    );
+
+    reset.addEventListener('click', () => {
+      squares.forEach((s, i) => {
+        const init = initial[i]!;
+        s.textContent = init.html;
+        s.dataset.side = init.side;
+        s.removeAttribute('data-mate');
+        s.removeAttribute('data-mated');
+      });
+      done = false;
+      select(null);
+      delete root.dataset.state;
+      msg.textContent = root.dataset.msgPrompt ?? '';
+      reset.hidden = true;
+    });
+  }
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-chess]').forEach(setup);
+  document.addEventListener('astro:page-load', init);
+  init();
+</script>
+
+<style>
+  .chess {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1.25rem 1.75rem;
+    align-items: center;
+  }
+
+  .chess__board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    aspect-ratio: 1;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .chess[data-state='miss'] .chess__board {
+    animation: shake 400ms var(--ease-out);
+  }
+
+  @keyframes shake {
+    25% {
+      translate: -4px 0;
+    }
+    60% {
+      translate: 3px 0;
+    }
+  }
+
+  .chess__sq {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: clamp(1rem, 4.6vw, 1.4rem);
+    line-height: 1;
+    background: var(--petrol-700);
+    border: 0;
+    cursor: default;
+    transition: background var(--dur-1);
+  }
+
+  .chess__sq[data-dark='true'] {
+    background: var(--petrol-800);
+  }
+
+  .chess__sq[data-side='w'] {
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .chess__sq[data-side='b'] {
+    color: var(--petrol-950);
+    -webkit-text-stroke: 0.7px rgb(130 229 203 / 0.75);
+  }
+
+  .chess__sq[data-selected] {
+    background: var(--green-600);
+  }
+
+  .chess:has([data-selected]) .chess__sq:not([data-side='w']) {
+    cursor: pointer;
+  }
+
+  .chess:has([data-selected]) .chess__sq:not([data-side='w']):hover {
+    background: var(--petrol-600);
+  }
+
+  .chess__sq[data-mate] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .chess__sq[data-mated] {
+    background: rgb(255 157 138 / 0.25);
+  }
+
+  .chess__sq:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .chess__side {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+
+  .chess__msg {
+    color: var(--text-soft);
+    max-width: 30ch;
+  }
+
+  .chess[data-state='won'] .chess__msg {
+    color: var(--accent);
+  }
+
+  .chess__reset {
+    background-color: transparent;
+    border: 0;
+    padding-inline: 0;
+  }
+
+  .chess__reset[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 520px) {
+    .chess {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chess__board {
+      max-width: 17rem;
+    }
+  }
+</style>

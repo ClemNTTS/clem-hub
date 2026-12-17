@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import { href, t } from '@/i18n';
+
+// GitHub Pages sert ce fichier unique pour toute URL inconnue : les deux langues y figurent.
+const fr = t('fr').notFound;
+const en = t('en').notFound;
+---
+
+<Base lang="fr" title={t('fr').meta.notFoundTitle} description={fr.text} noindex alternates={false}>
+  <section class="nf wrap" data-curve="rosette" data-curve-intensity="0.7">
+    <p class="eyebrow">404</p>
+    <h1 class="display" set:html={fr.title} />
+    <p class="lede">{fr.text}</p>
+    <div class="nf__links">
+      <a class="btn btn--primary" href={href('fr', '/')}>{fr.home}</a>
+      <a class="btn" href={href('fr', '/projects/')}>{fr.projects}</a>
+    </div>
+    <div class="nf__en" lang="en">
+      <p set:html={en.title} class="display" />
+      <p>{en.text}</p>
+      <a class="link" href={href('en', '/')}>{en.home} →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { display: grid; gap: 1.25rem; justify-items: start; align-content: center; min-height: 100svh; padding-block: 8rem 4rem; }
+  .nf h1 { font-size: var(--step-4); max-width: 12ch; }
+  .nf__links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .nf__en { display: grid; gap: 0.5rem; justify-items: start; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--text-soft); }
+  .nf__en .display { font-size: var(--step-2); color: var(--text); }
+</style>

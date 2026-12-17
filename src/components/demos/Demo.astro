@@ -1,0 +1,24 @@
+---
+/**
+ * Registre des démonstrations interactives.
+ * Un projet y accède par l'identifiant `demo` de `content/projects.overrides.json`.
+ * Chaque démo est une île Preact hydratée seulement quand elle entre à l'écran.
+ */
+import type { Lang } from '@/config/site';
+import SpacedRepetition from './SpacedRepetition';
+import MailCase from './MailCase';
+import DocPipeline from './DocPipeline';
+import TalkToData from './TalkToData';
+
+
+interface Props {
+  id: string;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+---
+
+{id === 'spaced-repetition' && <SpacedRepetition client:visible lang={lang} />}
+{id === 'mail-case' && <MailCase client:visible lang={lang} />}
+{id === 'doc-pipeline' && <DocPipeline client:visible lang={lang} />}
+{id === 'talk-to-data' && <TalkToData client:visible lang={lang} />}

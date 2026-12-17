@@ -1,0 +1,305 @@
+---
+import type { Lang } from '@/config/site';
+import { formatDate, href, t } from '@/i18n';
+import { curveModeOf, detailedProjects, featuredProjects, stackByKind, summaryOf } from '@/lib/projects';
+import Demo from '@/components/demos/Demo.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const others = detailedProjects.filter((p) => !p.featured).slice(0, 4);
+---
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>{ui.projects.eyebrow}</p>
+      <h2 class="display" data-reveal set:html={ui.projects.title} />
+      <p class="lede" data-reveal>{ui.projects.intro}</p>
+    </header>
+  </div>
+
+  {
+    featuredProjects.map((p, i) => {
+      const summary = summaryOf(p, lang);
+      const stack = stackByKind(p);
+      const tags = [...stack.core, ...stack.infra].slice(0, 7);
+      const wide = p.demo === 'mail-case';
+      return (
+        <article
+          class:list={['feature', { 'feature--wide': wide }]}
+          data-curve={curveModeOf(p)}
+          data-curve-intensity="0.55"
+          style={p.accentColor ? `--project-accent:${p.accentColor}` : undefined}
+        >
+          <div class="wrap feature__in">
+            <div class="feature__text">
+              <p class="feature__index mono" data-reveal>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {t(lang).categories[p.category]}
+              </p>
+              <h3 class="display feature__title" data-reveal>
+                <a href={href(lang, `/projects/${p.slug}/`)} transition:name={`title-${p.slug}`}>
+                  {p.title}
+                </a>
+              </h3>
+              <p class="feature__summary" data-reveal lang={summary.lang && summary.lang !== lang ? summary.lang : undefined}>
+                {summary.text}
+              </p>
+              <ul class="tags" data-reveal>
+                {tags.map((name) => <li class="tag">{name}</li>)}
+              </ul>
+              <div class="feature__links" data-reveal>
+                <a class="btn" href={href(lang, `/projects/${p.slug}/`)}>
+                  {ui.projects.caseStudy}
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                {p.demoUrl && (
+                  <a class="link" href={p.demoUrl} rel="noopener">
+                    {ui.projects.visit} ↗
+                  </a>
+                )}
+                <a class="link" href={p.url} rel="noopener">
+                  {ui.projects.source} ↗
+                </a>
+              </div>
+            </div>
+            {p.demo && (
+              <div class="feature__demo" data-reveal="fade">
+                <p class="eyebrow feature__try">{ui.projects.tryIt}</p>
+                <Demo id={p.demo} lang={lang} />
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })
+  }
+
+  {
+    others.length > 0 && (
+      <div class="wrap more">
+        <h3 class="eyebrow" data-reveal>
+          {ui.projects.more}
+        </h3>
+        <ul role="list" class="more__list">
+          {others.map((p) => (
+            <li data-reveal>
+              <a href={href(lang, `/projects/${p.slug}/`)} class="more__row">
+                <span class="more__title display" transition:name={`title-${p.slug}`}>
+                  {p.title}
+                </span>
+                <span class="more__sum">{summaryOf(p, lang).text}</span>
+                <span class="mono more__meta">
+                  {t(lang).categories[p.category]} · {formatDate(p.pushedAt, lang, { year: 'numeric', month: 'short' })}
+                </span>
+                <span class="more__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="btn" href={href(lang, '/projects/')} data-reveal>
+          {ui.projects.all}
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .work {
+    padding-bottom: calc(var(--section) * 0.6);
+  }
+
+  .feature {
+    position: relative;
+    padding-block: clamp(3rem, 8vw, 6.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .feature__in {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .feature--wide .feature__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .feature--wide .feature__text {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .feature--wide .feature__index,
+  .feature--wide .feature__title {
+    grid-column: 1;
+  }
+
+  .feature--wide .feature__summary,
+  .feature--wide .tags,
+  .feature--wide .feature__links {
+    grid-column: 2;
+  }
+
+  .feature--wide .feature__summary {
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+
+  .feature__text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .feature__index {
+    display: flex;
+    gap: 0.9rem;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .feature__index span {
+    color: var(--project-accent);
+  }
+
+  .feature__title {
+    font-size: var(--step-3);
+    font-size: clamp(2.8rem, 1.6rem + 5vw, 6rem);
+  }
+
+  .feature__title a {
+    text-decoration: none;
+    background: linear-gradient(var(--project-accent), var(--project-accent)) 0 92% / 0 2px no-repeat;
+    transition: background-size var(--dur-3) var(--ease-out);
+  }
+
+  .feature__title a:hover {
+    background-size: 100% 2px;
+  }
+
+  .feature__summary {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--text-soft);
+    max-width: 40ch;
+    text-wrap: pretty;
+  }
+
+  .feature__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .feature__demo {
+    min-width: 0;
+  }
+
+  .feature__try {
+    margin-bottom: 0.9rem;
+    color: var(--project-accent);
+  }
+
+  .more {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    padding-top: clamp(3rem, 8vw, 6rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .more__list {
+    width: 100%;
+    margin: 0;
+  }
+
+  .more__row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1.2fr) minmax(0, 2.4fr) auto 1.5rem;
+    gap: 0.5rem 2rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition:
+      padding var(--dur-2) var(--ease-out),
+      border-color var(--dur-1);
+  }
+
+  .more__row:hover {
+    padding-inline: 0.75rem;
+    border-bottom-color: var(--accent);
+  }
+
+  .more__title {
+    font-size: var(--step-2);
+    line-height: 1.1;
+  }
+
+  .more__sum {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .more__meta {
+    color: var(--text-mute);
+    white-space: nowrap;
+  }
+
+  .more__arrow {
+    color: var(--accent);
+    opacity: 0;
+    translate: -0.5rem 0;
+    transition:
+      opacity var(--dur-2),
+      translate var(--dur-2) var(--ease-out);
+  }
+
+  .more__row:hover .more__arrow {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @media (max-width: 900px) {
+    .feature__in,
+    .feature--wide .feature__text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature--wide .feature__index,
+    .feature--wide .feature__title,
+    .feature--wide .feature__summary,
+    .feature--wide .tags,
+    .feature--wide .feature__links {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .more__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+    }
+
+    .more__arrow {
+      display: none;
+    }
+  }
+</style>

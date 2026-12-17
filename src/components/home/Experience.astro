@@ -1,0 +1,256 @@
+---
+import type { Lang } from '@/config/site';
+import { t } from '@/i18n';
+import { caseStudies, otherWork } from '@/data/experience';
+import Demo from '@/components/demos/Demo.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const [lead, ...rest] = caseStudies;
+---
+
+<section class="section xp" id="experience" data-curve="lanes" data-curve-intensity="0.4">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>{ui.experience.eyebrow}</p>
+      <h2 class="display" data-reveal set:html={ui.experience.title} />
+    </header>
+
+    <div class="xp__company" data-reveal>
+      <div>
+        <h3>{ui.experience.company}</h3>
+        <p class="mono">{ui.experience.role}<br />{ui.experience.period}</p>
+      </div>
+      <p>{ui.experience.intro}</p>
+    </div>
+
+    {
+      lead && (
+        <article class="lead" id={lead.id}>
+          <p class="eyebrow" data-reveal>
+            <span class="lead__num">01</span> {lead.sector[lang]}
+          </p>
+          {lead.headline && (
+            <p class="display lead__headline" data-reveal="clip" set:html={lead.headline[lang]} />
+          )}
+          <h3 class="lead__title" data-reveal>
+            {lead.title[lang]}
+          </h3>
+          <dl class="facts">
+            <div data-reveal style="--i:0">
+              <dt>{ui.experience.problem}</dt>
+              <dd>{lead.problem[lang]}</dd>
+            </div>
+            <div data-reveal style="--i:1">
+              <dt>{ui.experience.solution}</dt>
+              <dd>{lead.solution[lang]}</dd>
+            </div>
+            <div data-reveal style="--i:2">
+              <dt>{ui.experience.role_}</dt>
+              <dd>{lead.role[lang]}</dd>
+            </div>
+          </dl>
+          {lead.demo && (
+            <div class="lead__demo" data-reveal="fade">
+              <Demo id={lead.demo} lang={lang} />
+            </div>
+          )}
+        </article>
+      )
+    }
+
+    {
+      rest.map((cs, i) => (
+        <article class="case" id={cs.id}>
+          <div class="case__head">
+            <p class="eyebrow" data-reveal>
+              <span class="lead__num">{String(i + 2).padStart(2, '0')}</span> {cs.sector[lang]}
+            </p>
+            <h3 class="display case__title" data-reveal>
+              {cs.title[lang]}
+            </h3>
+            <ul class="tags" data-reveal>
+              {cs.tech.map((name) => (
+                <li class="tag">{name}</li>
+              ))}
+            </ul>
+          </div>
+          <dl class="facts facts--stack">
+            <div data-reveal style="--i:0">
+              <dt>{ui.experience.problem}</dt>
+              <dd>{cs.problem[lang]}</dd>
+            </div>
+            <div data-reveal style="--i:1">
+              <dt>{ui.experience.solution}</dt>
+              <dd>{cs.solution[lang]}</dd>
+            </div>
+            <div data-reveal style="--i:2">
+              <dt>{ui.experience.role_}</dt>
+              <dd>{cs.role[lang]}</dd>
+            </div>
+          </dl>
+          {cs.demo && (
+            <div class="case__demo" data-reveal="fade">
+              <Demo id={cs.demo} lang={lang} />
+            </div>
+          )}
+        </article>
+      ))
+    }
+
+    <div class="also">
+      <h3 class="eyebrow" data-reveal>{ui.experience.also}</h3>
+      <ul role="list">
+        {otherWork.map((item, i) => <li data-reveal style={`--i:${i}`}>{item[lang]}</li>)}
+      </ul>
+      <p class="sim-note" data-reveal>{ui.experience.confidential}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .xp {
+    background: linear-gradient(to bottom, transparent, rgb(8 28 35 / 0.75) 12%, rgb(8 28 35 / 0.75) 88%, transparent);
+  }
+
+  .xp__company {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem clamp(2rem, 6vw, 6rem);
+    padding-block: 1.75rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .xp__company h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+  }
+
+  .xp__company .mono {
+    margin-top: 0.4rem;
+    color: var(--text-mute);
+  }
+
+  .xp__company > p {
+    max-width: 58ch;
+    color: var(--text-soft);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .lead {
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+  }
+
+  .lead__num {
+    margin-right: 0.7rem;
+    color: var(--accent);
+  }
+
+  .lead__headline {
+    margin-block: 1.2rem 1.6rem;
+    font-size: clamp(2.6rem, 1rem + 7.2vw, 7.5rem);
+    max-width: 14ch;
+  }
+
+  .lead__title {
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--text-soft);
+    max-width: 40ch;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .facts dt {
+    margin-bottom: 0.6rem;
+    padding-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .facts dd {
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+
+  .lead__demo,
+  .case__demo {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+    background: rgb(16 47 58 / 0.55);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .case__head {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .case__title {
+    font-size: var(--step-2);
+    line-height: 1.08;
+  }
+
+  .facts--stack {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .case__demo {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+
+  .also {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .also ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 0.6rem 2.5rem;
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  .also li {
+    padding-left: 1.1rem;
+    background: linear-gradient(var(--line-strong), var(--line-strong)) 0 0.8em / 0.6rem 1px no-repeat;
+  }
+
+  @media (max-width: 900px) {
+    .xp__company,
+    .case,
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

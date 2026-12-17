@@ -1,0 +1,72 @@
+# Synchronisation GitHub + build + déploiement GitHub Pages.
+# Déclenché par : push sur main, tous les jours, à la main, ou par un autre dépôt (repository_dispatch).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *' # tous les jours vers 06h17–07h17, heure de Paris
+  workflow_dispatch:
+  repository_dispatch:
+    types: [portfolio-refresh]
+
+# Par défaut : lecture seule. Seul le job `deploy` reçoit les droits Pages.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Installation reproductible
+        run: npm ci
+      # Si la synchronisation échoue (réseau, quota), le job s'arrête ici :
+      # rien n'est déployé et la dernière version publique reste en ligne.
+      - name: Synchronisation des projets
+        run: npm run sync
+        env:
+          # Jeton automatique du workflow, en lecture seule : seuls les dépôts publics sont lus.
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validation des données
+        run: npm run validate
+      - name: Vérification TypeScript
+        run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Tests unitaires
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Validation de la sortie
+        run: npm run validate:dist
+      - name: Tests de bout en bout
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

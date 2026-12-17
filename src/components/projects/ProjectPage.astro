@@ -1,0 +1,241 @@
+---
+import { getEntry, render } from 'astro:content';
+import type { Lang } from '@/config/site';
+import { formatDate, href, t } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+import { curveModeOf, detailedProjects, relatedTo, stackByKind, summaryOf } from '@/lib/projects';
+import type { Project } from '@/lib/projects/schema';
+import { projectJsonLd } from '@/lib/seo/jsonld';
+import Demo from '@/components/demos/Demo.astro';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const { lang, project: p } = Astro.props;
+const ui = t(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const summary = summaryOf(p, lang);
+const stack = stackByKind(p);
+
+// Étude de cas : locale dans la langue, sinon locale dans l'autre langue, sinon distante, sinon README.
+const localId = p.localCaseStudy?.[lang] ?? p.localCaseStudy?.[other];
+const localLang: Lang = p.localCaseStudy?.[lang] ? lang : other;
+const entry = localId ? await getEntry('caseStudies', localId) : undefined;
+const Content = entry ? (await render(entry)).Content : null;
+const remoteHtml = !Content ? (p.remoteCaseStudy?.[lang] ?? p.remoteCaseStudy?.[other] ?? null) : null;
+const remoteLang: Lang = p.remoteCaseStudy?.[lang] ? lang : other;
+const readmeHtml = !Content && !remoteHtml ? (p.readme?.html ?? null) : null;
+const bodyLang = Content ? localLang : remoteHtml ? remoteLang : null;
+
+const index = detailedProjects.findIndex((x) => x.id === p.id);
+const prev = detailedProjects[(index - 1 + detailedProjects.length) % detailedProjects.length];
+const next = detailedProjects[(index + 1) % detailedProjects.length];
+const related = relatedTo(p);
+const description = (summary.text ?? `${p.title} — ${ui.categories[p.category]}`).slice(0, 180);
+const facts: Array<[string, string]> = [
+  [ui.project.category, ui.categories[p.category]],
+  [ui.project.kind, ui.kinds[p.kind]],
+  ...(p.status ? ([[ui.project.status, ui.statuses[p.status]]] as Array<[string, string]>) : []),
+  [ui.project.updated, formatDate(p.pushedAt, lang)],
+  [ui.project.created, formatDate(p.createdAt, lang, { year: 'numeric' })],
+  ...(p.license ? ([[ui.project.license, p.license]] as Array<[string, string]>) : []),
+  ...(p.stars > 0 ? ([[ui.project.stars, String(p.stars)]] as Array<[string, string]>) : []),
+];
+const langs = p.languages.filter((l) => l.share >= 0.02).slice(0, 5);
+---
+
+<Base
+  lang={lang}
+  title={`${p.title} — ${ui.categories[p.category]} · Clément Nuttens`}
+  description={description}
+  ogType="article"
+  ogImage={`/og/${p.slug}.png`}
+  jsonLd={projectJsonLd(p, lang, new URL(Astro.url.pathname, Astro.site).href, description)}
+>
+  <article
+    class="project"
+    data-curve={curveModeOf(p)}
+    data-curve-intensity="0.42"
+    style={p.accentColor ? `--project-accent:${p.accentColor}` : undefined}
+  >
+    <header class="wrap phead">
+      <a class="link phead__back" href={href(lang, '/projects/')}>← {ui.project.back}</a>
+      <p class="eyebrow"><span class="phead__dot" aria-hidden="true"></span>{ui.categories[p.category]} · {ui.kinds[p.kind]}</p>
+      <h1 class="display phead__title" transition:name={`title-${p.slug}`}>{p.title}</h1>
+      {
+        summary.text && (
+          <p class="lede" lang={summary.lang && summary.lang !== lang ? summary.lang : undefined}>
+            {summary.text}
+          </p>
+        )
+      }
+      <div class="phead__links">
+        {
+          p.demoUrl && (
+            <a class="btn btn--primary" href={p.demoUrl} rel="noopener" data-magnetic>
+              {ui.project.live} <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+        <a class="btn" href={p.url} rel="noopener">{ui.project.github} <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <div class="wrap pmeta">
+      <dl class="pmeta__facts">
+        {facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}
+      </dl>
+      {
+        langs.length > 0 && (
+          <figure class="plangs">
+            <figcaption class="sr-only">{ui.project.languages}</figcaption>
+            <div class="plangs__bar" aria-hidden="true">
+              {langs.map((l, i) => <span style={`flex-grow:${l.share};--o:${1 - i * 0.2}`} />)}
+            </div>
+            <ul role="list" class="mono">
+              {langs.map((l, i) => (
+                <li><span class="plangs__key" style={`--o:${1 - i * 0.2}`} aria-hidden="true" />{l.name} {Math.round(l.share * 100)} %</li>
+              ))}
+            </ul>
+          </figure>
+        )
+      }
+    </div>
+
+    {
+      p.demo && (
+        <section class="wrap pdemo" aria-labelledby="demo-title">
+          <h2 class="eyebrow" id="demo-title">{ui.project.demo}</h2>
+          <div class="pdemo__box"><Demo id={p.demo} lang={lang} /></div>
+        </section>
+      )
+    }
+
+    <div class="wrap pbody">
+      <div class="pbody__main">
+        {!p.documented && !Content && <p class="pbody__note">{ui.project.minimal}</p>}
+        {bodyLang && bodyLang !== lang && <p class="pbody__note">{ui.project.onlyOtherLang}</p>}
+        {Content && <div class="prose" lang={bodyLang !== lang ? bodyLang : undefined}><Content /></div>}
+        {remoteHtml && <div class="prose" lang={bodyLang !== lang ? bodyLang : undefined} set:html={remoteHtml} />}
+        {
+          readmeHtml && (
+            <section aria-labelledby="readme-title">
+              <h2 class="display pbody__h" id="readme-title">{ui.project.readme}</h2>
+              <p class="sim-note">{ui.project.readmeNote}</p>
+              <div class="prose readme" set:html={readmeHtml} />
+              {p.readme?.truncated && <p class="pbody__note">{ui.project.readmeTruncated}</p>}
+            </section>
+          )
+        }
+      </div>
+      {
+        p.stack.length > 0 && (
+          <aside class="pstack" aria-labelledby="stack-title">
+            <h2 class="eyebrow" id="stack-title">{ui.project.stack}</h2>
+            {(['core', 'infra', 'tooling'] as const).map(
+              (kind) =>
+                stack[kind].length > 0 && (
+                  <div>
+                    <h3 class="mono">{ui.project[kind]}</h3>
+                    <ul class="tags">
+                      {stack[kind].map((name) => (
+                        <li>
+                          <a class="tag" href={`${href(lang, '/projects/')}?tech=${encodeURIComponent(name)}`}>{name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+            )}
+          </aside>
+        )
+      }
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="wrap prelated" aria-labelledby="related-title">
+          <h2 class="eyebrow" id="related-title">{ui.project.related}</h2>
+          <ul role="list">
+            {related.map((r) => (
+              <li>
+                <a href={href(lang, `/projects/${r.slug}/`)}>
+                  <span class="display" transition:name={`title-${r.slug}`}>{r.title}</span>
+                  <span>{summaryOf(r, lang).text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      detailedProjects.length > 1 && prev && next && (
+        <nav class="wrap pnav" aria-label={ui.project.keys}>
+          <a href={href(lang, `/projects/${prev.slug}/`)} data-project-nav="prev" rel="prev">
+            <span class="mono"><kbd>←</kbd> {ui.project.prev}</span>
+            <span class="display">{prev.title}</span>
+          </a>
+          <a href={href(lang, `/projects/${next.slug}/`)} data-project-nav="next" rel="next">
+            <span class="mono">{ui.project.next} <kbd>→</kbd></span>
+            <span class="display">{next.title}</span>
+          </a>
+        </nav>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .project { padding-block: clamp(7rem, 14vw, 10rem) var(--section); }
+  .phead { display: grid; gap: 1.25rem; justify-items: start; }
+  .phead__back { font-size: 0.9rem; color: var(--text-soft); margin-bottom: clamp(1rem, 4vw, 3rem); }
+  .phead__dot { display: inline-block; width: 7px; height: 7px; margin-right: 0.7rem; border-radius: 50%; background: var(--project-accent); }
+  .phead__title { font-size: var(--step-4); }
+  .phead .lede { max-width: 44ch; }
+  .phead__links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.5rem; }
+  .phead__links .btn--primary { --btn-bg: var(--project-accent); border-color: var(--project-accent); }
+
+  .pmeta { display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); padding-block: 1.5rem; border-block: 1px solid var(--line); }
+  .pmeta__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.1rem 2rem; margin: 0; }
+  .pmeta dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-mute); }
+  .pmeta dd { margin-top: 0.2rem; }
+  .plangs { display: grid; gap: 0.6rem; }
+  .plangs__bar { display: flex; gap: 2px; height: 4px; }
+  .plangs__bar span, .plangs__key { background: var(--project-accent); opacity: var(--o); border-radius: 2px; }
+  .plangs ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0; color: var(--text-soft); }
+  .plangs__key { display: inline-block; width: 8px; height: 8px; margin-right: 0.5rem; }
+
+  .pdemo { margin-top: clamp(3rem, 7vw, 5rem); }
+  .pdemo__box { margin-top: 1rem; padding: clamp(1.1rem, 3vw, 2.25rem); background: rgb(16 47 58 / 0.55); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+
+  .pbody { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .pbody__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-width: 0; }
+  .pbody__h { font-size: var(--step-2); margin-bottom: 0.6rem; }
+  .pbody__note { padding: 0.9rem 1.1rem; color: var(--text-soft); font-size: 0.95rem; border-left: 2px solid var(--project-accent); background: rgb(8 28 35 / 0.6); }
+  .readme { margin-top: 1.5rem; }
+  .pstack { position: sticky; top: 6rem; display: grid; gap: 1.4rem; padding: 1.5rem; background: rgb(8 28 35 / 0.7); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .pstack h3 { margin-bottom: 0.55rem; color: var(--text-mute); font-weight: 400; }
+  .pstack .tag { text-decoration: none; transition: color var(--dur-1), border-color var(--dur-1); }
+  .pstack .tag:hover { color: var(--project-accent); border-color: var(--project-accent); }
+
+  .prelated { margin-top: clamp(4rem, 9vw, 7rem); }
+  .prelated ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 1rem 0 0; background: var(--line); border: 1px solid var(--line); }
+  .prelated a { display: grid; gap: 0.5rem; height: 100%; padding: 1.5rem; text-decoration: none; color: var(--text-soft); font-size: 0.95rem; background: var(--bg); transition: background var(--dur-2); }
+  .prelated a:hover { background: var(--surface); }
+  .prelated .display { font-size: var(--step-2); color: var(--text); }
+
+  .pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .pnav a { display: grid; gap: 0.4rem; text-decoration: none; }
+  .pnav a:last-child { text-align: right; }
+  .pnav .mono { color: var(--text-mute); }
+  .pnav .display { font-size: var(--step-2); transition: color var(--dur-1); }
+  .pnav a:hover .display { color: var(--project-accent); }
+
+  @media (max-width: 900px) {
+    .pbody, .prelated ul { grid-template-columns: minmax(0, 1fr); }
+    .pstack { position: static; order: -1; }
+  }
+</style>

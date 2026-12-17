@@ -1,0 +1,432 @@
+---
+import type { Lang } from '@/config/site';
+import { formatDate, href, t } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+import { catalog, projects, summaryOf, techCounts } from '@/lib/projects';
+import { CATEGORIES, KINDS, STATUSES } from '@/lib/projects/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const listed = projects.filter((p) => p.documented || p.featured);
+const minimal = projects.filter((p) => !p.documented && !p.featured);
+const usedCategories = CATEGORIES.filter((c) => listed.some((p) => p.category === c));
+const usedStatuses = STATUSES.filter((s) => listed.some((p) => p.status === s));
+const usedKinds = KINDS.filter((k) => listed.some((p) => p.kind === k));
+const techs = techCounts();
+---
+
+<Base lang={lang} title={ui.meta.projectsTitle} description={ui.meta.projectsDescription}>
+  <section class="catalog wrap" data-curve="lanes" data-curve-intensity="0.28">
+    <header class="section-head">
+      <p class="eyebrow">{ui.catalog.eyebrow}</p>
+      <h1 class="display" set:html={ui.catalog.title} />
+      <p class="lede">{ui.catalog.intro}</p>
+    </header>
+
+    <form class="filters" data-filters role="search" aria-label={ui.catalog.searchLabel}>
+      <label class="filters__search">
+        <span class="sr-only">{ui.catalog.searchLabel}</span>
+        <input type="search" name="q" placeholder={ui.catalog.search} autocomplete="off" />
+      </label>
+      <label>
+        <span>{ui.catalog.category}</span>
+        <select name="cat">
+          <option value="">{ui.catalog.all}</option>
+          {usedCategories.map((c) => <option value={c}>{ui.categories[c]}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>{ui.catalog.tech}</span>
+        <select name="tech">
+          <option value="">{ui.catalog.all}</option>
+          {techs.map((tech) => <option value={tech.name}>{tech.name}</option>)}
+        </select>
+      </label>
+      {
+        usedKinds.length > 1 && (
+          <label>
+            <span>{ui.catalog.kind}</span>
+            <select name="kind">
+              <option value="">{ui.catalog.allKinds}</option>
+              {usedKinds.map((k) => (
+                <option value={k}>{ui.kinds[k]}</option>
+              ))}
+            </select>
+          </label>
+        )
+      }
+      {
+        usedStatuses.length > 0 && (
+          <label>
+            <span>{ui.catalog.status}</span>
+            <select name="status">
+              <option value="">{ui.catalog.allKinds}</option>
+              {usedStatuses.map((s) => (
+                <option value={s}>{ui.statuses[s]}</option>
+              ))}
+            </select>
+          </label>
+        )
+      }
+      <label>
+        <span>{ui.catalog.sort}</span>
+        <select name="sort">
+          <option value="">{ui.catalog.sortFeatured}</option>
+          <option value="recent">{ui.catalog.sortRecent}</option>
+          <option value="name">{ui.catalog.sortName}</option>
+        </select>
+      </label>
+      <button type="reset" class="link filters__reset">{ui.catalog.reset}</button>
+    </form>
+
+    <p class="mono catalog__count" data-count aria-live="polite">
+      {ui.catalog.count(listed.length, listed.length)}
+    </p>
+
+    <ul role="list" class="rows" data-rows>
+      {
+        listed.map((p, i) => {
+          const summary = summaryOf(p, lang);
+          const stack = p.stack.filter((s) => s.kind !== 'tooling').map((s) => s.name);
+          return (
+            <li
+              class="row"
+              data-order={i}
+              data-name={p.title.toLowerCase()}
+              data-text={[p.title, p.name, summary.text, p.description, ...p.topics, ...p.stack.map((s) => s.name), p.primaryLanguage, ui.categories[p.category]].filter(Boolean).join(' ').toLowerCase()}
+              data-cat={p.category}
+              data-tech={stack.join('|').toLowerCase()}
+              data-kind={p.kind}
+              data-status={p.status ?? ''}
+              data-pushed={p.pushedAt}
+              style={p.accentColor ? `--project-accent:${p.accentColor}` : undefined}
+            >
+              <a href={href(lang, `/projects/${p.slug}/`)} class="row__link">
+                <span class="row__head">
+                  <span class="display row__title" transition:name={`title-${p.slug}`}>
+                    {p.title}
+                  </span>
+                  <span class="mono row__meta">
+                    {p.featured && <span class="row__star" aria-hidden="true">●</span>}
+                    {ui.categories[p.category]}
+                    {p.status && ` · ${ui.statuses[p.status]}`}
+                  </span>
+                </span>
+                <span class="row__sum">{summary.text}</span>
+                <span class="row__side">
+                  <span class="tags">
+                    {stack.slice(0, 5).map((name) => <span class="tag">{name}</span>)}
+                    {stack.length > 5 && <span class="tag">+{stack.length - 5}</span>}
+                  </span>
+                  <span class="mono row__date">
+                    {ui.catalog.lastActivity} :{' '}
+                    <time datetime={p.pushedAt}>{formatDate(p.pushedAt, lang)}</time>
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <p class="catalog__empty" data-empty hidden>{ui.catalog.empty}</p>
+
+    {
+      minimal.length > 0 && (
+        <section class="minimal">
+          <h2 class="eyebrow">{ui.catalog.minimalTitle}</h2>
+          <p class="minimal__note">{ui.catalog.minimalNote}</p>
+          <ul role="list">
+            {minimal.map((p) => (
+              <li>
+                <a class="link" href={p.url} rel="noopener">
+                  {p.name} ↗
+                </a>
+                <span>{[p.description, p.primaryLanguage, formatDate(p.pushedAt, lang)].filter(Boolean).join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <p class="mono catalog__sync">
+      {ui.catalog.synced} :
+      <time datetime={catalog.generatedAt}>
+        {formatDate(catalog.generatedAt, lang, { day: 'numeric', month: 'long', year: 'numeric' })}
+      </time>
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { catalogCount } from '@/scripts/catalog-count';
+
+  function init() {
+    const form = document.querySelector<HTMLFormElement>('[data-filters]');
+    const list = document.querySelector<HTMLElement>('[data-rows]');
+    if (!form || !list || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const rows = [...list.querySelectorAll<HTMLElement>('.row')];
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const fields = ['q', 'cat', 'tech', 'kind', 'status', 'sort'] as const;
+    const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+    const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+    // L'état des filtres vit dans l'URL : un lien filtré se partage et survit au retour arrière.
+    const params = new URLSearchParams(location.search);
+    for (const name of fields) {
+      const el = control(name);
+      const value = params.get(name);
+      if (!el || !value) continue;
+      if (el instanceof HTMLSelectElement) {
+        const match = [...el.options].find((o) => o.value.toLowerCase() === value.toLowerCase());
+        if (match) el.value = match.value;
+      } else el.value = value;
+    }
+
+    const apply = (push = true) => {
+      const v = Object.fromEntries(fields.map((n) => [n, control(n)?.value.trim() ?? ''])) as Record<(typeof fields)[number], string>;
+      const words = fold(v.q).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const row of rows) {
+        const d = row.dataset;
+        const text = fold(d.text ?? '');
+        const ok =
+          words.every((w) => text.includes(w)) &&
+          (!v.cat || d.cat === v.cat) &&
+          (!v.tech || (d.tech ?? '').split('|').includes(v.tech.toLowerCase())) &&
+          (!v.kind || d.kind === v.kind) &&
+          (!v.status || d.status === v.status);
+        row.hidden = !ok;
+        if (ok) shown++;
+      }
+      const sorted = [...rows].sort((a, b) =>
+        v.sort === 'recent'
+          ? (b.dataset.pushed ?? '').localeCompare(a.dataset.pushed ?? '')
+          : v.sort === 'name'
+            ? (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '')
+            : Number(a.dataset.order) - Number(b.dataset.order),
+      );
+      sorted.forEach((row) => list.appendChild(row));
+      if (count) count.textContent = catalogCount(document.documentElement.lang, shown, rows.length);
+      if (empty) empty.hidden = shown > 0;
+      if (push) {
+        const next = new URLSearchParams();
+        for (const name of fields) if (v[name]) next.set(name, v[name]);
+        const qs = next.toString();
+        history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
+      }
+    };
+
+    form.addEventListener('input', () => apply());
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () => window.setTimeout(apply));
+    apply(false);
+  }
+
+  document.addEventListener('astro:page-load', init);
+  init();
+</script>
+
+<style>
+  .catalog {
+    padding-block: clamp(8rem, 16vw, 12rem) var(--section);
+  }
+
+  .catalog h1 {
+    font-size: var(--step-4);
+  }
+
+  .catalog .lede {
+    max-width: 46ch;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.9rem 1.1rem;
+    padding: 1.1rem 0;
+    border-block: 1px solid var(--line);
+  }
+
+  /* Les filtres ont besoin de JavaScript : sans lui, on les retire au lieu d’afficher des contrôles inertes. */
+  :global(html:not(.js)) .filters {
+    display: none;
+  }
+
+  .filters label {
+    display: grid;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+  }
+
+  .filters__search {
+    flex: 1 1 16rem;
+  }
+
+  .filters input,
+  .filters select {
+    height: 2.6rem;
+    padding: 0 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+    background: rgb(8 28 35 / 0.7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color var(--dur-1);
+  }
+
+  .filters input {
+    width: 100%;
+  }
+
+  .filters input:hover,
+  .filters select:hover,
+  .filters input:focus-visible,
+  .filters select:focus-visible {
+    border-color: var(--line-strong);
+  }
+
+  .filters__reset {
+    height: 2.6rem;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    background-color: transparent;
+    border: 0;
+  }
+
+  .catalog__count {
+    margin-block: 1.5rem 0.5rem;
+    color: var(--text-mute);
+  }
+
+  .rows {
+    margin: 0;
+  }
+
+  .row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row[hidden] {
+    display: none;
+  }
+
+  .row__link {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+    gap: 0.75rem clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+    padding: 1.6rem 0;
+    text-decoration: none;
+    transition: padding var(--dur-2) var(--ease-out);
+  }
+
+  .row__link:hover {
+    padding-inline: 0.9rem;
+    background: linear-gradient(90deg, rgb(130 229 203 / 0.06), transparent 70%);
+  }
+
+  .row__head {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .row__title {
+    font-size: var(--step-2);
+    line-height: 1.05;
+    transition: color var(--dur-1);
+  }
+
+  .row__link:hover .row__title {
+    color: var(--project-accent);
+  }
+
+  .row__meta,
+  .row__date {
+    color: var(--text-mute);
+  }
+
+  .row__star {
+    margin-right: 0.5em;
+    font-size: 0.6em;
+    vertical-align: 0.2em;
+    color: var(--project-accent);
+  }
+
+  .row__sum {
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+
+  .row__side {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+
+  .catalog__empty {
+    padding: 3rem 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--text-soft);
+  }
+
+  .minimal {
+    margin-top: 4rem;
+  }
+
+  .minimal__note {
+    margin-block: 0.4rem 1rem;
+    color: var(--text-mute);
+    font-size: 0.92rem;
+  }
+
+  .minimal ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .minimal li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--text-mute);
+    font-size: 0.92rem;
+  }
+
+  .catalog__sync {
+    margin-top: 3rem;
+    color: var(--text-mute);
+  }
+
+  @media (max-width: 900px) {
+    .row__link {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .filters label:not(.filters__search) {
+      flex: 1 1 calc(50% - 0.6rem);
+    }
+
+    .filters select {
+      width: 100%;
+    }
+  }
+</style>

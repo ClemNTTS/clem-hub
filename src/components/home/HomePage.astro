@@ -1,0 +1,32 @@
+---
+import type { Lang } from '@/config/site';
+import { t } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+import { personJsonLd } from '@/lib/seo/jsonld';
+import Hero from './Hero.astro';
+import Work from './Work.astro';
+import Experience from './Experience.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<Base
+  lang={lang}
+  title={ui.meta.homeTitle}
+  description={ui.meta.homeDescription}
+  ogType="profile"
+  ogImage={lang === 'fr' ? '/og/default.png' : '/og/default-en.png'}
+  jsonLd={personJsonLd(lang, new URL(Astro.url.pathname, Astro.site).href)}
+>
+  <Hero lang={lang} />
+  <Work lang={lang} />
+  <Experience lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</Base>

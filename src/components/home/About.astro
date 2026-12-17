@@ -1,0 +1,308 @@
+---
+import { site, type Lang } from '@/config/site';
+import { href, t } from '@/i18n';
+import { aboutText, journey, outside, skills, spokenLanguages } from '@/data/about';
+import { techCounts } from '@/lib/projects';
+import ChessPuzzle from './ChessPuzzle.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const inCatalog = new Set(techCounts().map((tech) => tech.name.toLowerCase()));
+const [intro, ...paragraphs] = aboutText[lang];
+---
+
+<section class="section about" id="about" data-curve="horizon" data-curve-intensity="0.6">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>{ui.about.eyebrow}</p>
+      <h2 class="display" data-reveal set:html={ui.about.title} />
+    </header>
+
+    <div class="about__grid">
+      <div class="about__text">
+        <p class="about__intro" data-reveal>{intro}</p>
+        {paragraphs.map((p) => <p data-reveal>{p}</p>)}
+
+        <div class="about__outside" data-reveal>
+          <h3 class="eyebrow">{ui.about.outside}</h3>
+          <ul role="list">
+            {outside.map((item) => <li>{item[lang]}</li>)}
+          </ul>
+          {site.features.chessPuzzle && <ChessPuzzle lang={lang} />}
+        </div>
+      </div>
+
+      <div class="about__journey">
+        <h3 class="eyebrow" data-reveal>{ui.about.journey}</h3>
+        <ol role="list" class="timeline">
+          {
+            journey.map((m, i) => (
+              <li data-kind={m.kind} data-reveal style={`--i:${Math.min(i, 5)}`}>
+                <span class="mono timeline__period">
+                  {m.period}
+                  {m.kind === 'goal' && <span class="timeline__goal">{ui.about.goal}</span>}
+                </span>
+                <strong>{m.title[lang]}</strong>
+                <span class="timeline__place">{m.place[lang]}</span>
+                {m.note && <span class="timeline__note">{m.note[lang]}</span>}
+              </li>
+            ))
+          }
+        </ol>
+
+        <h3 class="eyebrow about__sub" data-reveal>{ui.about.languages}</h3>
+        <dl class="langs" data-reveal>
+          {
+            spokenLanguages.map((l) => (
+              <div>
+                <dt>{l.name[lang]}</dt>
+                <dd>{l.level[lang]}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skills__head" data-reveal>
+        <h3 class="display">{ui.about.stackTitle}</h3>
+        <p>{ui.about.stackNote}</p>
+      </div>
+      <dl class="skills__grid">
+        {
+          skills.map((group, i) => (
+            <div data-reveal style={`--i:${i % 3}`}>
+              <dt class="eyebrow">{group.group[lang]}</dt>
+              <dd>
+                <ul role="list">
+                  {group.items.map((name) => (
+                    <li>
+                      {inCatalog.has(name.toLowerCase()) ? (
+                        <a href={`${href(lang, '/projects/')}?tech=${encodeURIComponent(name)}`}>{name}</a>
+                      ) : (
+                        name
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                {group.note && <p class="skills__note">{group.note[lang]}</p>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem clamp(2rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .about__text {
+    display: grid;
+    gap: 1.2rem;
+    max-width: 60ch;
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+
+  .about__intro {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.18;
+    color: var(--text);
+  }
+
+  .about__outside {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about__outside > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .timeline {
+    display: grid;
+    margin: 1.25rem 0 0;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .timeline li {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    padding: 0 0 1.6rem 1.5rem;
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  .timeline li[data-kind='goal']::before {
+    background: var(--bg);
+    border: 1px solid var(--accent);
+  }
+
+  .timeline li[data-kind='volunteer']::before,
+  .timeline li[data-kind='study']::before {
+    background: var(--petrol-600);
+  }
+
+  .timeline__period {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-mute);
+  }
+
+  .timeline__goal {
+    padding: 0.05em 0.5em;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px dashed var(--line-strong);
+    border-radius: 3px;
+  }
+
+  .timeline strong {
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .timeline__place {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+
+  .timeline__note {
+    color: var(--text-mute);
+    font-size: 0.88rem;
+  }
+
+  .about__sub {
+    margin-top: 1.5rem;
+  }
+
+  .langs {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0 0;
+  }
+
+  .langs dt {
+    font-weight: 500;
+  }
+
+  .langs dd {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+
+  .skills {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .skills__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .skills__head h3 {
+    font-size: var(--step-2);
+  }
+
+  .skills__head p {
+    color: var(--text-mute);
+    font-size: 0.92rem;
+  }
+
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+    margin: 0;
+  }
+
+  .skills dt {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .skills li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.55rem;
+    color: var(--text-mute);
+  }
+
+  .skills a {
+    color: var(--accent);
+    text-decoration-color: rgb(130 229 203 / 0.35);
+  }
+
+  .skills a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .skills__note {
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text-mute);
+  }
+
+  @media (max-width: 900px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .skills__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .skills__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "exclude": [
+    "ClemNTTS",
+    "clem-hub"
+  ],
+  "includeArchived": [],
+  "projects": {
+    "MemStack": {
+      "repoId": 1400020260,
+      "featured": true,
+      "priority": 1,
+      "category": "learning",
+      "status": "active",
+      "demoUrl": "https://memstack.fr",
+      "accentColor": "#82E5CB",
+      "summary": {
+        "fr": "Une plateforme pour apprendre par leçons courtes et consolider par répétition espacée, pour les développeurs comme pour les équipes qui se forment à l'IA.",
+        "en": "A learning platform built on short lessons and spaced repetition, for developers and for teams getting to grips with AI."
+      },
+      "caseStudy": {
+        "fr": "memstack-fr",
+        "en": "memstack-en"
+      },
+      "demo": "spaced-repetition",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Firebase"
+      ]
+    },
+    "MailPilot": {
+      "repoId": 1308679035,
+      "featured": true,
+      "priority": 2,
+      "category": "automation",
+      "accentColor": "#F2C078",
+      "summary": {
+        "fr": "Transforme les e-mails entrants en dossiers métier structurés, contrôlés et auditables : extraction par IA, contrôles déterministes, validation humaine.",
+        "en": "Turns incoming emails into structured, checked and auditable business cases: AI extraction, deterministic checks, human review."
+      },
+      "caseStudy": {
+        "fr": "mailpilot-fr",
+        "en": "mailpilot-en"
+      },
+      "demo": "mail-case",
+      "stack": [
+        "Next.js",
+        "FastAPI",
+        "Python",
+        "Mistral",
+        "PostgreSQL",
+        "pgvector",
+        "Celery",
+        "Redis",
+        "Pydantic",
+        "Docker"
+      ]
+    },
+    "elden-chill": {
+      "repoId": 1139839299,
+      "priority": 10,
+      "category": "game",
+      "kind": "personal",
+      "title": "Elden Chill",
+      "demoUrl": "https://elden-chill.fr",
+      "accentColor": "#D9B26A",
+      "summary": {
+        "fr": "Un jeu de rôle incrémental jouable dans le navigateur, écrit en JavaScript sans framework ni outil de build. Projet de fan, non affilié à FromSoftware.",
+        "en": "An incremental RPG that runs in the browser, written in plain JavaScript with no framework and no build step. A fan project, not affiliated with FromSoftware."
+      },
+      "caseStudy": {
+        "fr": "elden-chill-fr",
+        "en": "elden-chill-en"
+      },
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    "wiki-elden-chill": {
+      "repoId": 1144682448,
+      "priority": 40,
+      "category": "tooling",
+      "title": "Wiki Elden Chill",
+      "demoUrl": null,
+      "summary": {
+        "fr": "La documentation du jeu Elden Chill, générée avec VitePress.",
+        "en": "The documentation for the Elden Chill game, built with VitePress."
+      },
+      "stack": [
+        "VitePress"
+      ]
+    },
+    "kaggle-titanic": {
+      "repoId": 874645478,
+      "priority": 60,
+      "category": "data",
+      "kind": "experiment",
+      "title": "Kaggle Titanic",
+      "stack": [
+        "Python"
+      ]
+    }
+  }
+}
