@@ -4,37 +4,43 @@ Before I wrote code, I was a fitness coach. The hard part was never explaining a
 
 ## What the product does
 
-MemStack is built on short lessons and spaced repetition. A lesson alternates explanations, examples and questions, then introduces its cards. Reviews come in batches of five cards that are due. After flipping a card there is a single question: "Did you recall the answer?" Yes or no.
+MemStack is a free app for learning software development, with no sign-up. A short lesson introduces an idea, cards bring it back at the right moment, and challenges let you apply it.
 
-Two spaces share one account, with separate content, progress and leaderboards:
+- **Lessons.** Mémo, the workshop's guide, alternates explanations, examples and questions. A draft lets you resume a lesson after closing the tab.
+- **Cards.** Before flipping a card, you try to recall the idea. Then there is a single answer: yes or no. Reviews come in batches of at most five due cards, oldest first.
+- **Challenges.** You read the files of a small case and judge five statements; four correct answers are enough. No submitted code is ever executed.
 
-- **Development**, to consolidate technical knowledge;
-- **Business**, to learn how to work with AI as a team.
+Levels, badges and streaks make progress visible, with no daily cap.
 
-Levels, badges, streaks and leaderboards support progress.
+## The review rule
 
-## Content volumes
+It fits in two sentences. A card seen for the first time, or forgotten, comes back 24 hours later. After a successful recall, the new interval is at least the previous one and takes into account twice the time that actually elapsed, capped at 365 days.
 
-Figures documented in the repository as of 17 October 2026. They describe learning content, not users.
+Reviewed on the due day, a card therefore comes back after 1, 2, 4, 8 and then 16 days. The demo above applies this rule.
 
-| Space | Content |
-| --- | --- |
-| Development | 12 topics, 30 tracks, 150 lessons, 450 cards, 36 challenges |
-| Business | 40 missions, 120 cards, 11 scenarios (including legacy resources) |
+## The content
 
-## Architecture
+Figures documented in the repository as of 19 December 2026. These are volumes of learning content, not users.
 
-- **Frontend**: React, TypeScript and Vite, published as a static site at [memstack.fr](https://memstack.fr) by GitHub Actions.
-- **Backend**: Firebase. Authentication, Firestore for progress and preferences, server functions for everything that must not depend on the browser.
-- **Payments**: a Stripe integration exists and has been tested in test mode. It has not been opened commercially.
+| Themes | Tracks | Lessons | Cards | Challenges |
+| --- | --- | --- | --- | --- |
+| 12 | 30 | 150 | 450 | 36 |
 
-## Technical choices
+Each lesson aims at one decision or one explanation in three to five minutes. Durations and difficulty still have to be tested in real use.
 
-- **Rules live on the server.** Daily quotas and challenge marking are enforced server-side, not by the client.
-- **A save is only confirmed once the server acknowledges it.** The local cache is there to resume an interrupted save, not to pretend something was stored.
-- **Permissions are tested on emulators.** The deployment workflow runs the tests and checks access rules before publishing.
+## From accounts to the browser
 
-## Accepted limits
+Until December 2026, MemStack required an account and relied on Firebase, with a second space aimed at teams. I moved everything into the browser: no account, no server, no subscription.
 
-- No offline learning: you need a connection and an account.
-- Subscriptions are implemented but closed.
+- **A static site.** The browser runs React, computes due dates, grades challenges and stores progress. No secret and no identity service is needed.
+- **Progress in IndexedDB.** One profile per browser, saved as a whole. Every write checks the revision read inside the transaction: if another tab changed the profile, the write is refused rather than overwriting it.
+- **Offline.** Once the resources are downloaded, the workshop reopens without a network.
+- **A backup you can carry.** The profile exports to JSON and restores in another browser, with a preview before replacing anything.
+
+Stack: React, TypeScript and Vite, published on [memstack.fr](https://memstack.fr) through GitHub Pages. Tests run on the Node.js built-in runner.
+
+## Known limits
+
+- No sync between devices: progress lives in one browser, and it can be lost if site data is cleared without a backup.
+- Backup files are not encrypted.
+- Manual restore on the final domain and the full rollback still have to be validated.

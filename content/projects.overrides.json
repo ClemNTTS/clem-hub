@@ -15,8 +15,8 @@
       "demoUrl": "https://memstack.fr",
       "accentColor": "#82E5CB",
       "summary": {
-        "fr": "Une plateforme pour apprendre par leçons courtes et consolider par répétition espacée, pour les développeurs comme pour les équipes qui se forment à l'IA.",
-        "en": "A learning platform built on short lessons and spaced repetition, for developers and for teams getting to grips with AI."
+        "fr": "Une application gratuite pour apprendre le développement sans compte : leçons courtes, cartes en répétition espacée et défis. La progression reste dans le navigateur, même hors ligne.",
+        "en": "A free app for learning software development with no account: short lessons, spaced-repetition cards and challenges. Progress stays in the browser, even offline."
       },
       "caseStudy": {
         "fr": "memstack-fr",
@@ -27,7 +27,8 @@
         "React",
         "TypeScript",
         "Vite",
-        "Firebase"
+        "IndexedDB",
+        "PWA"
       ]
     },
     "MailPilot": {
@@ -37,8 +38,8 @@
       "category": "automation",
       "accentColor": "#F2C078",
       "summary": {
-        "fr": "Transforme les e-mails entrants en dossiers métier structurés, contrôlés et auditables : extraction par IA, contrôles déterministes, validation humaine.",
-        "en": "Turns incoming emails into structured, checked and auditable business cases: AI extraction, deterministic checks, human review."
+        "fr": "Transforme les e-mails entrants en dossiers métier structurés, contrôlés et auditables : extraction par le moteur d'IA de son choix, y compris local, contrôles déterministes, validation humaine.",
+        "en": "Turns incoming emails into structured, checked and auditable business cases: extraction by the AI engine of your choice, including a local one, deterministic checks, human review."
       },
       "caseStudy": {
         "fr": "mailpilot-fr",
@@ -49,13 +50,14 @@
         "Next.js",
         "FastAPI",
         "Python",
-        "Mistral",
         "PostgreSQL",
         "pgvector",
         "Celery",
         "Redis",
         "Pydantic",
-        "Docker"
+        "Ollama",
+        "Docker",
+        "shadcn/ui"
       ]
     },
     "elden-chill": {

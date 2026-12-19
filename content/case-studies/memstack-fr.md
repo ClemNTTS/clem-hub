@@ -4,37 +4,43 @@ Avant de développer, j'étais coach sportif. Le plus difficile n'était pas d'e
 
 ## Ce que fait le produit
 
-MemStack repose sur des leçons courtes et la répétition espacée. Une leçon alterne explications, exemples et questions, puis introduit ses cartes. Les révisions arrivent par lots de cinq cartes arrivées à échéance. Après avoir retourné une carte, une seule question : « Avais-tu retrouvé la réponse ? » Oui ou non.
+MemStack est une application gratuite pour apprendre le développement, sans inscription. Une leçon courte introduit une notion, des cartes la font revenir au bon moment, des défis permettent de l'appliquer.
 
-Deux espaces partagent le même compte, avec des contenus, des progressions et des classements séparés :
+- **Leçons.** Mémo, le guide de l'atelier, alterne explications, exemples et questions. Un brouillon permet de reprendre une leçon après avoir fermé l'onglet.
+- **Cartes.** Avant de retourner une carte, on essaie de retrouver l'idée. Ensuite, une seule réponse : oui ou non. Les révisions arrivent par lots de cinq cartes dues au maximum, les plus anciennes d'abord.
+- **Défis.** On lit les fichiers d'un dossier et on juge cinq affirmations ; quatre bonnes réponses suffisent. Aucun code soumis n'est exécuté.
 
-- **Développement**, pour consolider des connaissances techniques ;
-- **Entreprise**, pour apprendre à travailler avec l'IA en équipe.
+Niveaux, badges et séries rendent la progression visible, sans plafond quotidien.
 
-Niveaux, badges, séries et classements accompagnent la progression.
+## La règle de révision
 
-## Les volumes de contenu
+Elle tient en deux phrases. Une carte vue pour la première fois, ou oubliée, revient 24 heures plus tard. Après un rappel réussi, le nouvel intervalle vaut au moins le précédent et tient compte du double du temps réellement écoulé, avec un plafond de 365 jours.
 
-Chiffres documentés dans le dépôt au 17 octobre 2026. Ce sont des volumes de contenu pédagogique, pas des utilisateurs.
+Révisée le jour prévu, une carte revient donc après 1, 2, 4, 8 puis 16 jours. La démonstration ci-dessus applique cette règle.
 
-| Espace | Contenu |
-| --- | --- |
-| Développement | 12 thèmes, 30 parcours, 150 leçons, 450 cartes, 36 défis |
-| Entreprise | 40 missions, 120 cartes, 11 mises en situation (ressources historiques comprises) |
+## Le contenu
 
-## Architecture
+Chiffres documentés dans le dépôt au 19 décembre 2026. Ce sont des volumes de contenu pédagogique, pas des utilisateurs.
 
-- **Frontend** : React, TypeScript et Vite, publié en statique sur [memstack.fr](https://memstack.fr) par GitHub Actions.
-- **Backend** : Firebase. Authentification, Firestore pour la progression et les préférences, fonctions serveur pour tout ce qui ne doit pas dépendre du navigateur.
-- **Paiement** : une intégration Stripe existe et a été recettée en mode test. L'ouverture commerciale n'est pas faite.
+| Thèmes | Parcours | Leçons | Cartes | Défis |
+| --- | --- | --- | --- | --- |
+| 12 | 30 | 150 | 450 | 36 |
 
-## Choix techniques
+Chaque leçon vise une décision ou une explication précise en trois à cinq minutes. Les durées et la difficulté restent à éprouver en usage réel.
 
-- **Les règles vivent côté serveur.** Les quotas quotidiens et la correction des défis sont contrôlés par le serveur, pas par le client.
-- **Une sauvegarde n'est confirmée qu'après accusé du serveur.** Le cache local sert à reprendre une sauvegarde interrompue, pas à faire semblant d'avoir enregistré.
-- **Les autorisations sont testées sur émulateurs.** Le workflow de déploiement exécute les tests et vérifie les règles d'accès avant de publier.
+## Du compte au navigateur
+
+Jusqu'en décembre 2026, MemStack demandait un compte et reposait sur Firebase, avec un second espace destiné aux équipes. J'ai tout ramené dans le navigateur : plus de compte, plus de serveur, plus d'abonnement.
+
+- **Un site statique.** Le navigateur exécute React, calcule les échéances, corrige les défis et enregistre la progression. Aucun secret ni service d'identité n'est nécessaire.
+- **La progression dans IndexedDB.** Un seul profil par navigateur, enregistré en bloc. Chaque écriture vérifie la révision relue dans la transaction : si un autre onglet a modifié le profil, l'écriture est refusée plutôt que d'écraser.
+- **Hors ligne.** Une fois les ressources téléchargées, l'atelier se rouvre sans réseau.
+- **Une sauvegarde que l'on emporte.** Le profil s'exporte en JSON et se restaure dans un autre navigateur, avec un aperçu avant remplacement.
+
+Stack : React, TypeScript et Vite, publié sur [memstack.fr](https://memstack.fr) par GitHub Pages. Les tests tournent avec le lanceur intégré à Node.js.
 
 ## Limites assumées
 
-- Pas d'apprentissage hors ligne : il faut une connexion et un compte.
-- Les abonnements sont implémentés mais fermés.
+- Pas de synchronisation entre appareils : la progression vit dans un navigateur, et la perdre est possible si l'on vide ses données sans sauvegarde.
+- Les fichiers de sauvegarde ne sont pas chiffrés.
+- La restauration manuelle sur le domaine final et le retour arrière complet restent à valider.

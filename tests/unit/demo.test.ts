@@ -19,7 +19,7 @@ describe('répétition espacée', () => {
   it('allonge l’intervalle quand la carte est retrouvée, jusqu’au dernier palier', () => {
     expect(nextLevel(0, true)).toBe(1);
     expect(nextLevel(INTERVALS_DAYS.length - 1, true)).toBe(INTERVALS_DAYS.length - 1);
-    expect(intervalFor(2)).toBe(7);
+    expect(intervalFor(2)).toBe(4);
   });
   it('revient au premier palier quand elle est oubliée', () => {
     expect(nextLevel(3, false)).toBe(0);

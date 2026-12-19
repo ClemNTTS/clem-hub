@@ -1,9 +1,10 @@
 /**
- * Répétition espacée, version pédagogique : une carte retrouvée monte d'un palier
- * (l'intervalle s'allonge), une carte oubliée revient au premier.
- * Intervalles illustratifs — ce ne sont pas les réglages réels de MemStack.
+ * Répétition espacée, d'après la règle documentée dans le dépôt MemStack : une carte
+ * oubliée revient 24 heures plus tard ; une carte retrouvée voit son intervalle doubler.
+ * Les paliers supposent une révision faite le jour de l'échéance. Dans MemStack, le calcul
+ * part du temps réellement écoulé et l'intervalle est plafonné à 365 jours.
  */
-export const INTERVALS_DAYS = [1, 3, 7, 16, 35] as const;
+export const INTERVALS_DAYS = [1, 2, 4, 8, 16] as const;
 
 export function nextLevel(level: number, recalled: boolean): number {
   if (!recalled) return 0;

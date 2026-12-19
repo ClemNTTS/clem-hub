@@ -83,7 +83,7 @@ test('démos : carte de révision et scénario MailPilot', async ({ page }) => {
   await hydrated(page, '.srs');
   await page.getByRole('button', { name: 'Retourner la carte', exact: true }).click();
   await page.getByRole('button', { name: 'Oui' }).click();
-  await expect(page.locator('.srs__controls')).toContainText('Prochaine révision : dans 7 jours');
+  await expect(page.locator('.srs__controls')).toContainText('Prochaine révision : dans 4 jours');
 
   await page.goto('/projects/mailpilot/');
   await hydrated(page, '.mail');
