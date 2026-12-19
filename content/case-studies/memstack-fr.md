@@ -6,17 +6,29 @@ Avant de développer, j'étais coach sportif. Le plus difficile n'était pas d'e
 
 MemStack est une application gratuite pour apprendre le développement, sans inscription. Une leçon courte introduit une notion, des cartes la font revenir au bon moment, des défis permettent de l'appliquer.
 
+<img src="/images/projects/memstack/home.webp" width="1280" height="800" loading="lazy" alt="Accueil de l'atelier MemStack : la leçon du jour, le parcours actif et la progression avec Mémo." />
+
+*L'accueil propose une seule action : la prochaine leçon ou les cartes à revoir.*
+
 - **Leçons.** Mémo, le guide de l'atelier, alterne explications, exemples et questions. Un brouillon permet de reprendre une leçon après avoir fermé l'onglet.
 - **Cartes.** Avant de retourner une carte, on essaie de retrouver l'idée. Ensuite, une seule réponse : oui ou non. Les révisions arrivent par lots de cinq cartes dues au maximum, les plus anciennes d'abord.
 - **Défis.** On lit les fichiers d'un dossier et on juge cinq affirmations ; quatre bonnes réponses suffisent. Aucun code soumis n'est exécuté.
 
 Niveaux, badges et séries rendent la progression visible, sans plafond quotidien.
 
+<img src="/images/projects/memstack/lesson.webp" width="1280" height="800" loading="lazy" alt="Une leçon MemStack sur Docker : Mémo répond au choix de l'apprenant et explique la différence entre image et conteneur." />
+
+*Une leçon : Mémo pose une situation, l'apprenant choisit, l'explication suit.*
+
 ## La règle de révision
 
 Elle tient en deux phrases. Une carte vue pour la première fois, ou oubliée, revient 24 heures plus tard. Après un rappel réussi, le nouvel intervalle vaut au moins le précédent et tient compte du double du temps réellement écoulé, avec un plafond de 365 jours.
 
 Révisée le jour prévu, une carte revient donc après 1, 2, 4, 8 puis 16 jours. La démonstration ci-dessus applique cette règle.
+
+<img src="/images/projects/memstack/card.webp" width="1280" height="800" loading="lazy" alt="Une carte de révision MemStack : la question, la réponse révélée et les deux choix Non et Oui." />
+
+*Une carte : on cherche de tête, on révèle, puis on répond oui ou non.*
 
 ## Le contenu
 

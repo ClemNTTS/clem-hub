@@ -6,17 +6,29 @@ Before I wrote code, I was a fitness coach. The hard part was never explaining a
 
 MemStack is a free app for learning software development, with no sign-up. A short lesson introduces an idea, cards bring it back at the right moment, and challenges let you apply it.
 
+<img src="/images/projects/memstack/home.webp" width="1280" height="800" loading="lazy" alt="The MemStack workshop home screen: today's lesson, the active track and progress with Mémo. The interface is in French." />
+
+*The home screen offers a single action: the next lesson or the cards to review. The app is in French.*
+
 - **Lessons.** Mémo, the workshop's guide, alternates explanations, examples and questions. A draft lets you resume a lesson after closing the tab.
 - **Cards.** Before flipping a card, you try to recall the idea. Then there is a single answer: yes or no. Reviews come in batches of at most five due cards, oldest first.
 - **Challenges.** You read the files of a small case and judge five statements; four correct answers are enough. No submitted code is ever executed.
 
 Levels, badges and streaks make progress visible, with no daily cap.
 
+<img src="/images/projects/memstack/lesson.webp" width="1280" height="800" loading="lazy" alt="A MemStack lesson about Docker: Mémo reacts to the learner's choice and explains the difference between an image and a container." />
+
+*A lesson: Mémo sets up a situation, the learner chooses, the explanation follows.*
+
 ## The review rule
 
 It fits in two sentences. A card seen for the first time, or forgotten, comes back 24 hours later. After a successful recall, the new interval is at least the previous one and takes into account twice the time that actually elapsed, capped at 365 days.
 
 Reviewed on the due day, a card therefore comes back after 1, 2, 4, 8 and then 16 days. The demo above applies this rule.
+
+<img src="/images/projects/memstack/card.webp" width="1280" height="800" loading="lazy" alt="A MemStack review card: the question, the revealed answer and the two choices, No and Yes." />
+
+*A card: recall it from memory, reveal, then answer yes or no.*
 
 ## The content
 
